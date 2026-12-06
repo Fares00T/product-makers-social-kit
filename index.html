@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Makers · Social media kit</title>
+<link rel="icon" href="logos/svg/favicon.svg">
+<style>
+@font-face { font-family: 'Readex Pro'; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Caveat'; font-weight: 700; src: url(fonts/caveat-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; font-weight: 500; src: url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2'); font-display: swap; }
+:root {
+  --casbah: #1648C9; --deep: #0F379E; --saffron: #F4A51C; --ink: #0C1A2E; --sand: #F6F3EC;
+  --clay: #B4471F; --cedar: #1F6B52; --slate: #566174; --line: #E3E0D6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+@media (min-width: 2200px) { html { font-size: 18px; } }
+body { font-family: 'Readex Pro', system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(100% - 2.5rem, 92rem); margin-inline: auto; }
+.hand { font-family: 'Caveat', cursive; font-weight: 700; line-height: 1; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; line-height: 1.05; }
+h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+h3 { font-size: 1.05rem; letter-spacing: -.01em; }
+.u { position: relative; white-space: nowrap; }
+.u::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: -.12em; height: .2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 13 C 58 3, 112 18, 164 9 S 252 4, 296 12' fill='none' stroke='%23F4A51C' stroke-width='7' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+
+/* Hero */
+.hero { background: var(--casbah); color: #fff; position: relative; overflow: hidden; padding: 2rem 0 4.5rem; }
+.hero .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.hero .top img { height: 2.6rem; width: auto; }
+.hero .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; margin-top: 4rem; }
+.hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
+.hero .kick { color: var(--saffron); font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: .6rem; }
+.hero p.lead { font-size: 1.15rem; max-width: 34rem; margin-top: 1.4rem; opacity: .92; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem; }
+.btn.saff { background: var(--saffron); color: var(--ink); }
+.btn.saff:hover { background: #ffb433; }
+.btn.ghost { border: 2px solid rgba(255,255,255,.55); color: #fff; }
+.btn.ghost:hover { border-color: #fff; }
+.btn svg { width: 1.1em; height: 1.1em; }
+.hero-stack { position: relative; height: 26rem; }
+.hero-stack img { position: absolute; border-radius: 10px; box-shadow: 0 30px 60px -24px rgba(12,26,46,.6), 0 3px 10px rgba(12,26,46,.18); }
+.hero-stack .a { width: 52%; left: 4%; top: 2%; transform: rotate(-5deg); }
+.hero-stack .b { width: 42%; right: 2%; top: 14%; transform: rotate(5deg); }
+.hero-stack .c { width: 30%; left: 34%; bottom: 0; transform: rotate(-2deg); border-radius: 50%; border: 6px solid #fff; }
+.toc { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.25); font-size: .95rem; }
+.toc a { text-decoration: none; opacity: .85; } .toc a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Sections */
+section { padding: 5rem 0; border-top: 1px solid var(--line); }
+section.sand { background: var(--sand); border-top: 0; }
+.head { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 1rem 4rem; align-items: end; margin-bottom: 2.75rem; }
+.head .note { font-family: 'Caveat', cursive; font-weight: 700; color: var(--casbah); font-size: 1.7rem; line-height: 1.05; margin-bottom: .4rem; }
+.head p { color: var(--slate); max-width: 40rem; }
+.dl { font-size: .9rem; color: var(--slate); margin-top: .5rem; }
+.dl a { color: var(--casbah); font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.dl a:hover { color: var(--deep); }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem .8rem; align-items: baseline; margin-top: .9rem; }
+.meta .size { font-variant-numeric: tabular-nums; color: var(--slate); font-size: .9rem; }
+
+/* Profile */
+.avatars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
+.avatars img { width: 100%; aspect-ratio: 1; border-radius: 50%; outline: 1px solid var(--line); outline-offset: -1px; }
+
+/* Covers */
+.covers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem 2.5rem; }
+.covers figure { grid-column: span 6; }
+.covers figure.wide { grid-column: span 12; }
+.covers figure.third { grid-column: span 4; }
+.frame { position: relative; border-radius: 6px; overflow: hidden; outline: 1px solid var(--line); outline-offset: -1px; }
+.frame .safe { position: absolute; border: 2px dashed rgba(255,255,255,.85); border-radius: 4px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.show-safe .frame .safe { opacity: 1; }
+.frame .safe span { position: absolute; left: .4rem; top: .3rem; font-size: .72rem; color: #fff; font-weight: 500; background: rgba(12,26,46,.7); padding: .2rem .55rem; border-radius: 4px; }
+figcaption p { color: var(--slate); font-size: .92rem; margin-top: .25rem; max-width: 42rem; }
+.toggle { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; font-size: .95rem; font-weight: 500; user-select: none; }
+.toggle input { width: 2.6rem; height: 1.5rem; appearance: none; background: #cfd5df; border-radius: 999px; position: relative; cursor: pointer; transition: background .2s; }
+.toggle input::after { content: ''; position: absolute; top: .2rem; left: .2rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: transform .2s; }
+.toggle input:checked { background: var(--casbah); }
+.toggle input:checked::after { transform: translateX(1.1rem); }
+
+/* Highlights */
+.hl { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.5rem; }
+.hl a { display: grid; justify-items: center; gap: .7rem; text-decoration: none; text-align: center; font-size: .92rem; font-weight: 500; }
+.hl .dot { width: 100%; max-width: 8.5rem; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--line); padding: 4px; background: #fff; transition: border-color .2s; }
+.hl a:hover .dot { border-color: var(--saffron); }
+.hl .dot span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.hl .dot img { width: 100%; height: 177.78%; object-fit: cover; margin-top: -38.9%; }
+
+.hl9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.hl-tpl { margin-top: 3.5rem; }
+.hl-tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.hl-tpl .tp-sub { margin: .3rem 0 1.5rem; max-width: 46rem; }
+.chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border: 1.5px solid var(--line); border-radius: 999px; font-size: .88rem; font-weight: 500; cursor: pointer; }
+.chip input { accent-color: var(--casbah); margin: 0; }
+.chip:has(input:checked) { border-color: var(--ink); }
+
+/* Stories & posts */
+.phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+.toggles { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; margin-top: 1rem; }
+.phones .frame { aspect-ratio: 9 / 16; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(12,26,46,.35); }
+.story-zones { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.show-safe .story-zones, .show-zones .story-zones { opacity: 1; }
+.story-zones i { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(45deg, rgba(180,71,31,.45) 0 8px, rgba(180,71,31,.2) 8px 16px); }
+.story-zones .t { top: 0; height: 13%; } .story-zones .b { bottom: 0; height: 17.7%; }
+.posts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; align-items: end; }
+
+/* Post templates */
+.bns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2.5rem; align-items: start; }
+.bn-rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.75rem; }
+.bn .frame img { width: 100%; height: auto; display: block; }
+.bn .frame { aspect-ratio: auto; }
+.bn-wide { grid-column: 1 / -1; }
+.tps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+.tp .frame { aspect-ratio: 4 / 5; }
+.tp .frame img { width: 100%; height: 100%; object-fit: cover; }
+.tp-sub { color: var(--slate); font-size: .88rem; margin-top: .15rem; }
+
+/* Carousels */
+.car { margin-top: 3rem; }
+.car:first-of-type { margin-top: 0; }
+.car-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.car-head .meta { margin-top: 0; }
+.car-nav { display: flex; gap: .5rem; }
+.car-nav button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; font: inherit; font-size: 1.1rem; cursor: pointer; }
+.car-nav button:hover { background: var(--ink); color: #fff; }
+.strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 1rem; border-radius: 6px; scrollbar-width: thin; }
+.strip .slide { flex: 0 0 calc(100% / 4.3); min-width: 0; scroll-snap-align: start; }
+.strip img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.car .dl a { margin: 0 .15rem; }
+.car .dl .sep { margin: 0 .5rem; }
+
+/* Animations */
+.mos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; align-items: start; }
+.mo .frame { background: var(--sand); }
+.mo video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mo-over { background: repeating-conic-gradient(#e7e2d6 0 25%, var(--sand) 0 50%) 0 0 / 28px 28px; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--sand); padding: .1rem .35rem; border-radius: 4px; }
+
+/* Patterns */
+.pats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+.pats h3.group { grid-column: 1 / -1; margin-bottom: -1rem; }
+.pat .sw-p { aspect-ratio: 4 / 5; border-radius: 6px; background-repeat: repeat; background-size: var(--t) var(--t); }
+.pat .dl a { margin-right: .7rem; }
+
+/* Components */
+.comp-group { margin-top: 3rem; }
+.comp-group:first-of-type { margin-top: 0; }
+.comp-group > h3 { margin-bottom: 1rem; }
+.comps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.comp { grid-column: span 2; display: flex; flex-direction: column; }
+.comp.sm { grid-column: span 1; }
+.comps.eight { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.comp .stage { flex: 1; min-height: 12rem; border-radius: 8px; display: grid; place-items: center; padding: 1.25rem; }
+.comp.sm .stage { min-height: 8.5rem; }
+.comp .stage img { max-height: 11rem; width: auto; max-width: 100%; }
+.comp.sm .stage img { max-height: 5.5rem; }
+.st-sand { background: var(--sand); } .st-blue { background: var(--casbah); } .st-ink { background: var(--ink); }
+.comp .row { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; align-items: baseline; margin-top: .6rem; font-size: .88rem; }
+.comp .row b { font-weight: 500; }
+.comp .row span a { margin-left: .55rem; color: var(--casbah); font-weight: 500; }
+.comp .row span i { font-style: normal; color: var(--slate); margin-left: .55rem; }
+.comp .row span i:first-child { margin-left: 0; }
+
+/* Logos */
+.logos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+.tile { grid-column: span 4; border-radius: 8px; padding: 2.5rem 2rem 1.3rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 15rem; }
+.tile.sm { grid-column: span 3; min-height: 13rem; }
+.tile .art { flex: 1; display: grid; place-items: center; padding-bottom: 1.4rem; }
+.tile .art img { max-height: 5.5rem; width: auto; }
+.tile.sm .art img { max-height: 5rem; }
+.tile .art img.stk { max-height: 7.5rem; }
+.tile .row { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; font-size: .88rem; flex-wrap: wrap; }
+.tile .row b { font-weight: 500; }
+.tile .row span a { margin-left: .7rem; font-weight: 500; }
+.tile .row span { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem 0; }
+.tile .lg-edit { font-size: .8rem; padding: .3rem .75rem .3rem .65rem; margin-right: .3rem; }
+.tile.t-saff .lg-edit { background: var(--ink); color: #fff; }
+.tile.t-saff .lg-edit:hover { background: var(--deep); }
+.t-white { background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+.t-sand { background: var(--sand); }
+.t-blue { background: var(--casbah); color: #fff; }
+.t-ink { background: var(--ink); color: #fff; }
+.t-saff { background: var(--saffron); }
+.tile a { color: var(--casbah); }
+.tile.t-blue a, .tile.t-ink a { color: #fff; }
+.tile.t-saff a { color: var(--ink); }
+
+/* Colour & type */
+.swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-radius: 8px; overflow: hidden; }
+.sw { border: 0; font: inherit; text-align: left; cursor: pointer; padding: 6.5rem 1.2rem 1.1rem; color: #fff; position: relative; }
+.sw b { display: block; font-weight: 600; font-size: 1.05rem; }
+.sw span { font-size: .85rem; opacity: .85; font-variant-numeric: tabular-nums; }
+.sw em { position: absolute; top: 1rem; left: 1.2rem; font-style: normal; font-size: .78rem; opacity: 0; transition: opacity .2s; }
+.sw:hover em, .sw.copied em { opacity: .9; }
+.sw.dark-t { color: var(--ink); }
+.types { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; margin-top: 3.5rem; }
+.types .sample { color: var(--ink); font-size: 3.4rem; line-height: 1; margin-bottom: .9rem; }
+.types p { color: var(--slate); font-size: .92rem; }
+.ar { font-family: 'Plex Arabic', sans-serif; }
+
+/* Rules */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+.rules li { list-style: none; display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; padding: 1.2rem 0; border-top: 1px solid var(--line); }
+.rules li::before { content: '✓'; color: var(--cedar); font-weight: 700; font-size: 1.1rem; }
+.rules li.no::before { content: '✗'; color: var(--clay); }
+.rules li b { font-weight: 600; }
+.rules li p { color: var(--slate); font-size: .95rem; }
+
+footer { background: var(--ink); color: #c5cdda; padding: 3rem 0; font-size: .92rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+footer img { height: 2rem; width: auto; }
+
+@media (max-width: 1100px) {
+.bns { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.bn-rest { grid-template-columns: minmax(0, 1fr); }
+  .hl9 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .strip .slide { flex-basis: calc(100% / 2.6); }
+  .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comps, .comps.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero .grid { grid-template-columns: 1fr; } .hero-stack { height: 22rem; max-width: 34rem; }
+  .head { grid-template-columns: 1fr; }
+  .covers figure, .covers figure.third { grid-column: span 12; }
+  .hl { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2rem; }
+  .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile, .tile.sm { grid-column: span 6; }
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .types { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 680px) {
+.bns { grid-template-columns: minmax(0, 1fr); }
+.bn-tall { max-width: 18rem; }
+  .mos { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+  .strip .slide { flex-basis: 78%; }
+  .tps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+  .comps, .comps.eight { grid-template-columns: repeat(2, minmax(0, 1fr)); } .comp { grid-column: span 2; } .comp.sm { grid-column: span 1; }
+  section { padding: 3.5rem 0; }
+  .avatars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .phones { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; }
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile, .tile.sm { grid-column: span 12; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules { grid-template-columns: 1fr; }
+  .hero-stack { height: 17rem; }
+}
+</style>
+<link rel="stylesheet" href="editor/editor.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <img src="logos/svg/logo-horizontal-white.svg" alt="Product Makers Community">
+      <a class="btn ghost" href="#logos">Logo files</a>
+    </div>
+    <div class="grid">
+      <div>
+        <p class="hand kick">Social media kit</p>
+        <h1>Everything you need to post as <span class="u">Product Makers.</span></h1>
+        <p class="lead">Profile pictures, covers for every platform, Instagram highlights, story, post and carousel templates, animations, post backgrounds, zellige patterns, scrapbook components and the full logo pack. Every file is ready to upload at the right size.</p>
+        <div class="actions">
+          <a class="btn saff" href="https://github.com/Fares00T/product-makers-social-kit/releases/latest/download/Product-Makers-social-kit.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download the whole kit</a>
+          <a class="btn ghost" href="#covers">See the covers</a>
+        </div>
+      </div>
+      <div class="hero-stack" aria-hidden="true">
+        <img class="a" src="story-templates/story-event.png" alt="">
+        <img class="b" src="story-templates/story-join.png" alt="">
+        <img class="c" src="profile/profile-blue-1080.png" alt="">
+      </div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#profile">Profile pictures</a><a href="#covers">Covers</a><a href="#highlights">Highlights</a>
+      <a href="#stories">Stories</a><a href="#templates">Post templates</a><a href="#carousels">Carousels</a><a href="#motion">Animations</a><a href="#banners">Banners</a><a href="#posts">Post backgrounds</a><a href="#patterns">Patterns</a><a href="#components">Components</a><a href="#logos">Logos</a><a href="#colour">Colour &amp; type</a><a href="#rules">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="profile">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">Same star, everywhere</p><h2>Profile pictures</h2></div>
+      <p>Use the blue one on every account so people recognise us in a feed. Every platform crops to a circle, so the star sits well inside it. Upload the 1080 × 1080 file as it is.</p>
+    </div>
+    <div class="avatars">
+      <figure><img src="profile/profile-blue-1080.png" alt="Blue profile picture"><div class="meta"><h3>Casbah blue</h3><span class="size">Main</span></div><p class="dl"><a href="profile/profile-blue-1080.png" download>PNG 1080</a></p></figure>
+      <figure><img src="profile/profile-sand-1080.png" alt="Sand profile picture"><div class="meta"><h3>Sand</h3><span class="size">Light apps</span></div><p class="dl"><a href="profile/profile-sand-1080.png" download>PNG 1080</a></p></figure>
+      <figure><img src="profile/profile-ink-1080.png" alt="Night ink profile picture"><div class="meta"><h3>Night ink</h3><span class="size">Dark apps</span></div><p class="dl"><a href="profile/profile-ink-1080.png" download>PNG 1080</a></p></figure>
+      <figure><img src="profile/profile-saffron-1080.png" alt="Saffron profile picture"><div class="meta"><h3>Saffron</h3><span class="size">Events &amp; Summit</span></div><p class="dl"><a href="profile/profile-saffron-1080.png" download>PNG 1080</a></p></figure>
+    </div>
+  </div>
+</section>
+
+<section id="covers" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">Sized for each platform</p><h2>Covers &amp; banners</h2></div>
+      <div>
+        <p>Words stay where every device shows them, and away from where the profile picture overlaps. Switch on the safe areas to see them.</p>
+        <label class="toggle" style="margin-top:1rem"><input type="checkbox" id="safe"> Show safe areas</label>
+      </div>
+    </div>
+    <div class="covers">
+      <figure class="wide">
+        <div class="frame"><img src="covers/youtube-banner-2560x1440.png" alt="YouTube banner">
+          <div class="safe" style="left:0;right:0;top:35.3%;height:29.4%"><span>Desktop</span></div>
+          <div class="safe" style="left:19.8%;width:60.4%;top:35.3%;height:29.4%;border-color:var(--saffron)"><span>Phone · everywhere</span></div></div>
+        <figcaption><div class="meta"><h3>YouTube channel banner</h3><span class="size">2560 × 1440</span></div>
+          <p>TVs show the whole image, desktops show the middle strip, phones show only the centre box. The logo and headline sit in the centre box.</p>
+          <p class="dl"><a href="covers/youtube-banner-2560x1440.png" download>Download PNG</a></p></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="covers/facebook-cover-1640x624.png" alt="Facebook cover">
+          <div class="safe" style="left:16.2%;width:67.6%;top:0;bottom:0"><span>Phone</span></div></div>
+        <figcaption><div class="meta"><h3>Facebook page cover</h3><span class="size">1640 × 624</span></div>
+          <p>Phones crop the sides. Upload as PNG to avoid blurry text.</p>
+          <p class="dl"><a href="covers/facebook-cover-1640x624.png" download>Download PNG</a></p></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="covers/x-header-1500x500.png" alt="X header">
+          <div class="safe" style="left:0;width:24%;top:58%;bottom:0;border-color:var(--clay)"><span>Avatar</span></div></div>
+        <figcaption><div class="meta"><h3>X (Twitter) header</h3><span class="size">1500 × 500</span></div>
+          <p>The profile picture covers the bottom-left corner, so it stays empty.</p>
+          <p class="dl"><a href="covers/x-header-1500x500.png" download>Download PNG</a></p></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="covers/linkedin-member-banner-1584x396.png" alt="LinkedIn member banner">
+          <div class="safe" style="left:0;width:27%;top:45%;bottom:0;border-color:var(--clay)"><span>Photo</span></div></div>
+        <figcaption><div class="meta"><h3>LinkedIn banner for members</h3><span class="size">1584 × 396</span></div>
+          <p>For organisers, speakers and members to put on their own profiles.</p>
+          <p class="dl"><a href="covers/linkedin-member-banner-1584x396.png" download>Download PNG</a></p></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="covers/link-preview-1200x630.png" alt="Link preview image"></div>
+        <figcaption><div class="meta"><h3>Link preview</h3><span class="size">1200 × 630</span></div>
+          <p>The image that shows when someone shares a link to the site in WhatsApp, LinkedIn or Facebook.</p>
+          <p class="dl"><a href="covers/link-preview-1200x630.png" download>Download PNG</a></p></figcaption>
+      </figure>
+      <figure class="wide">
+        <div class="frame"><img src="covers/linkedin-page-cover-1128x191.png" alt="LinkedIn company page cover">
+          <div class="safe" style="left:0;width:20%;top:0;bottom:0;border-color:var(--clay)"><span>Logo</span></div></div>
+        <figcaption><div class="meta"><h3>LinkedIn company page cover</h3><span class="size">1128 × 191</span></div>
+          <p>The page logo overlaps the left side on desktop, so the words start after it.</p>
+          <p class="dl"><a href="covers/linkedin-page-cover-1128x191.png" download>Download PNG</a></p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="highlights">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">One for each part of the community</p><h2>Instagram highlights</h2></div>
+      <p>Story-sized covers (1080 × 1920). Instagram shows the centre circle, and the label underneath appears when someone opens the highlight. Click one to download it.</p>
+    </div>
+    <div class="hl">
+      <a href="highlights/highlight-events.png" download><span class="dot"><span><img src="highlights/highlight-events.png" alt=""></span></span>Events</a>
+      <a href="highlights/highlight-circles.png" download><span class="dot"><span><img src="highlights/highlight-circles.png" alt=""></span></span>Makers Circles</a>
+      <a href="highlights/highlight-talks.png" download><span class="dot"><span><img src="highlights/highlight-talks.png" alt=""></span></span>Online talks</a>
+      <a href="highlights/highlight-summit.png" download><span class="dot"><span><img src="highlights/highlight-summit.png" alt=""></span></span>Summit</a>
+      <a href="highlights/highlight-jobs.png" download><span class="dot"><span><img src="highlights/highlight-jobs.png" alt=""></span></span>Jobs</a>
+      <a href="highlights/highlight-mentors.png" download><span class="dot"><span><img src="highlights/highlight-mentors.png" alt=""></span></span>Mentors</a>
+      <a href="highlights/highlight-tips.png" download><span class="dot"><span><img src="highlights/highlight-tips.png" alt=""></span></span>Product tips</a>
+      <a href="highlights/highlight-join.png" download><span class="dot"><span><img src="highlights/highlight-join.png" alt=""></span></span>Join us</a>
+    </div>
+    <div class="hl-tpl">
+      <div class="hl-tpl-head"><h3>On the zellige pattern</h3><div class="chips" role="radiogroup" aria-label="Pattern colour"><label class="chip"><input type="radio" name="hlg" value="blue" checked> Blue</label><label class="chip"><input type="radio" name="hlg" value="ink"> Night ink</label><label class="chip"><input type="radio" name="hlg" value="sand"> Sand</label><label class="chip"><input type="radio" name="hlg" value="saffron"> Saffron</label></div></div>
+      <p class="tp-sub">The same eight icons on the lattice pattern, in four colours, plus a blank to put your own icon on. Pick one colour and use it for every highlight so the row looks even.</p>
+      <div class="hl hl9"><a class="hlt" data-key="events" href="highlight-templates/blue/highlight-events.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-events.png" alt=""></span></span>Events</a><a class="hlt" data-key="circles" href="highlight-templates/blue/highlight-circles.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-circles.png" alt=""></span></span>Makers Circles</a><a class="hlt" data-key="talks" href="highlight-templates/blue/highlight-talks.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-talks.png" alt=""></span></span>Online talks</a><a class="hlt" data-key="summit" href="highlight-templates/blue/highlight-summit.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-summit.png" alt=""></span></span>Summit</a><a class="hlt" data-key="jobs" href="highlight-templates/blue/highlight-jobs.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-jobs.png" alt=""></span></span>Jobs</a><a class="hlt" data-key="mentors" href="highlight-templates/blue/highlight-mentors.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-mentors.png" alt=""></span></span>Mentors</a><a class="hlt" data-key="tips" href="highlight-templates/blue/highlight-tips.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-tips.png" alt=""></span></span>Product tips</a><a class="hlt" data-key="join" href="highlight-templates/blue/highlight-join.png" download><span class="dot"><span><img src="highlight-templates/blue/highlight-join.png" alt=""></span></span>Join us</a><a class="hlt" data-key="blank" href="highlight-templates/blank/highlight-blue-blank.png" download><span class="dot"><span><img src="highlight-templates/blank/highlight-blue-blank.png" alt=""></span></span>Blank</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="stories" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">Patterns + components, 9:16</p><h2>Story templates</h2></div>
+      <div>
+        <p>Ten stories, all 1080 × 1920. Like the posts, each comes filled and blank. Dashed boxes show where to drop Instagram's link, poll, question or reminder sticker. Instagram covers the top and bottom bands, so nothing important sits there. <strong>Edit words</strong> works here too: empty a dashed box’s text to hide it.</p>
+        <div class="toggles"><label class="toggle"><input type="checkbox" id="blankS"> Show blank versions</label>
+        <label class="toggle"><input type="checkbox" id="zones"> Show covered bands</label></div>
+      </div>
+    </div>
+    <div class="phones"><figure class="st" data-edit="story-event"><div class="frame"><img src="story-templates/story-event.png" data-full="story-templates/story-event.png" data-blank="story-templates/blank/story-event-blank.png" alt="Event story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Event</h3></div><p class="tp-sub">Blue lattice · photo, date note, link</p><p class="dl"><a href="story-templates/story-event.png" download>Example</a> · <a href="story-templates/blank/story-event-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-countdown"><div class="frame"><img src="story-templates/story-countdown.png" data-full="story-templates/story-countdown.png" data-blank="story-templates/blank/story-countdown-blank.png" alt="Countdown story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Countdown</h3></div><p class="tp-sub">Saffron grid · ticket, reminder sticker</p><p class="dl"><a href="story-templates/story-countdown.png" download>Example</a> · <a href="story-templates/blank/story-countdown-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-live"><div class="frame"><img src="story-templates/story-live.png" data-full="story-templates/story-live.png" data-blank="story-templates/blank/story-live-blank.png" alt="Live now story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Live now</h3></div><p class="tp-sub">Ink lattice · speech bubble, link</p><p class="dl"><a href="story-templates/story-live.png" download>Example</a> · <a href="story-templates/blank/story-live-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-join"><div class="frame"><img src="story-templates/story-join.png" data-full="story-templates/story-join.png" data-blank="story-templates/blank/story-join-blank.png" alt="Join the community story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Join the community</h3></div><p class="tp-sub">Sand lattice · two photos, note</p><p class="dl"><a href="story-templates/story-join.png" download>Example</a> · <a href="story-templates/blank/story-join-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-new-post"><div class="frame"><img src="story-templates/story-new-post.png" data-full="story-templates/story-new-post.png" data-blank="story-templates/blank/story-new-post-blank.png" alt="Share a new post story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Share a new post</h3></div><p class="tp-sub">Blue grid · taped slot for the post</p><p class="dl"><a href="story-templates/story-new-post.png" download>Example</a> · <a href="story-templates/blank/story-new-post-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-question"><div class="frame"><img src="story-templates/story-question.png" data-full="story-templates/story-question.png" data-blank="story-templates/blank/story-question-blank.png" alt="Question box story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Question box</h3></div><p class="tp-sub">Saffron lattice · note for the sticker</p><p class="dl"><a href="story-templates/story-question.png" download>Example</a> · <a href="story-templates/blank/story-question-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-poll"><div class="frame"><img src="story-templates/story-poll.png" data-full="story-templates/story-poll.png" data-blank="story-templates/blank/story-poll-blank.png" alt="Poll story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Poll</h3></div><p class="tp-sub">Sand grid · two answers, poll sticker</p><p class="dl"><a href="story-templates/story-poll.png" download>Example</a> · <a href="story-templates/blank/story-poll-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-tip"><div class="frame"><img src="story-templates/story-tip.png" data-full="story-templates/story-tip.png" data-blank="story-templates/blank/story-tip-blank.png" alt="Product tip story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Product tip</h3></div><p class="tp-sub">Sand grid · numbered note</p><p class="dl"><a href="story-templates/story-tip.png" download>Example</a> · <a href="story-templates/blank/story-tip-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-quote"><div class="frame"><img src="story-templates/story-quote.png" data-full="story-templates/story-quote.png" data-blank="story-templates/blank/story-quote-blank.png" alt="Member quote story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Member quote</h3></div><p class="tp-sub">Blue grid · photo, name note</p><p class="dl"><a href="story-templates/story-quote.png" download>Example</a> · <a href="story-templates/blank/story-quote-blank.png" download>Blank</a></p></figure><figure class="st" data-edit="story-recap"><div class="frame"><img src="story-templates/story-recap.png" data-full="story-templates/story-recap.png" data-blank="story-templates/blank/story-recap-blank.png" alt="Recap story template" loading="lazy"><div class="story-zones"><i class="t"></i><i class="b"></i></div></div><div class="meta"><h3>Recap</h3></div><p class="tp-sub">Ink grid · three photos, note</p><p class="dl"><a href="story-templates/story-recap.png" download>Example</a> · <a href="story-templates/blank/story-recap-blank.png" download>Blank</a></p></figure></div>
+  </div>
+</section>
+
+<section id="templates">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">Patterns + components, put together</p><h2>Post templates</h2></div>
+      <div>
+        <p>Ten layouts for the posts we make most, all 1080 × 1350. Each comes as a filled example and as a blank with the words taken out: open the blank in Canva or Figma, type over it in Readex Pro and Caveat, and swap in your own photo. Sample dates and topics come from the events plan; anything in [brackets] is yours to fill. Or click <strong>Edit words</strong> under a template to type your own words and swap the photo right here, then download the PNG.</p>
+        <label class="toggle" style="margin-top:1rem"><input type="checkbox" id="blank"> Show blank versions</label>
+      </div>
+    </div>
+    <div class="tps"><figure class="tp" data-edit="post-event"><div class="frame"><img src="post-templates/post-event.png" data-full="post-templates/post-event.png" data-blank="post-templates/blank/post-event-blank.png" alt="Event announcement template" loading="lazy"></div><div class="meta"><h3>Event announcement</h3></div><p class="tp-sub">Blue lattice · polaroid, ticket card</p><p class="dl"><a href="post-templates/post-event.png" download>Example</a> · <a href="post-templates/blank/post-event-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-workshop"><div class="frame"><img src="post-templates/post-workshop.png" data-full="post-templates/post-workshop.png" data-blank="post-templates/blank/post-workshop-blank.png" alt="Workshop template" loading="lazy"></div><div class="meta"><h3>Workshop</h3></div><p class="tp-sub">Saffron grid · polaroid, sticky note, arrow</p><p class="dl"><a href="post-templates/post-workshop.png" download>Example</a> · <a href="post-templates/blank/post-workshop-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-online-talk"><div class="frame"><img src="post-templates/post-online-talk.png" data-full="post-templates/post-online-talk.png" data-blank="post-templates/blank/post-online-talk-blank.png" alt="Online talk template" loading="lazy"></div><div class="meta"><h3>Online talk</h3></div><p class="tp-sub">Ink lattice · speech bubble, tape</p><p class="dl"><a href="post-templates/post-online-talk.png" download>Example</a> · <a href="post-templates/blank/post-online-talk-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-tip"><div class="frame"><img src="post-templates/post-tip.png" data-full="post-templates/post-tip.png" data-blank="post-templates/blank/post-tip-blank.png" alt="Product tip template" loading="lazy"></div><div class="meta"><h3>Product tip</h3></div><p class="tp-sub">Sand grid · numbered note, star sticker</p><p class="dl"><a href="post-templates/post-tip.png" download>Example</a> · <a href="post-templates/blank/post-tip-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-quote"><div class="frame"><img src="post-templates/post-quote.png" data-full="post-templates/post-quote.png" data-blank="post-templates/blank/post-quote-blank.png" alt="Member quote template" loading="lazy"></div><div class="meta"><h3>Member quote</h3></div><p class="tp-sub">Blue grid · photo, name note</p><p class="dl"><a href="post-templates/post-quote.png" download>Example</a> · <a href="post-templates/blank/post-quote-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-job"><div class="frame"><img src="post-templates/post-job.png" data-full="post-templates/post-job.png" data-blank="post-templates/blank/post-job-blank.png" alt="Job post template" loading="lazy"></div><div class="meta"><h3>Job post</h3></div><p class="tp-sub">Sand lattice · ticket card, sticker</p><p class="dl"><a href="post-templates/post-job.png" download>Example</a> · <a href="post-templates/blank/post-job-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-question"><div class="frame"><img src="post-templates/post-question.png" data-full="post-templates/post-question.png" data-blank="post-templates/blank/post-question-blank.png" alt="Question or poll template" loading="lazy"></div><div class="meta"><h3>Question or poll</h3></div><p class="tp-sub">Saffron lattice · two answer bubbles</p><p class="dl"><a href="post-templates/post-question.png" download>Example</a> · <a href="post-templates/blank/post-question-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-speaker"><div class="frame"><img src="post-templates/post-speaker.png" data-full="post-templates/post-speaker.png" data-blank="post-templates/blank/post-speaker-blank.png" alt="Summit speaker template" loading="lazy"></div><div class="meta"><h3>Summit speaker</h3></div><p class="tp-sub">Ink grid · portrait, talk bubble</p><p class="dl"><a href="post-templates/post-speaker.png" download>Example</a> · <a href="post-templates/blank/post-speaker-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-recap"><div class="frame"><img src="post-templates/post-recap.png" data-full="post-templates/post-recap.png" data-blank="post-templates/blank/post-recap-blank.png" alt="Event recap template" loading="lazy"></div><div class="meta"><h3>Event recap</h3></div><p class="tp-sub">Sand grid · three photos, note</p><p class="dl"><a href="post-templates/post-recap.png" download>Example</a> · <a href="post-templates/blank/post-recap-blank.png" download>Blank</a></p></figure><figure class="tp" data-edit="post-announcement"><div class="frame"><img src="post-templates/post-announcement.png" data-full="post-templates/post-announcement.png" data-blank="post-templates/blank/post-announcement-blank.png" alt="Announcement template" loading="lazy"></div><div class="meta"><h3>Announcement</h3></div><p class="tp-sub">Saffron grid · photo, note</p><p class="dl"><a href="post-templates/post-announcement.png" download>Example</a> · <a href="post-templates/blank/post-announcement-blank.png" download>Blank</a></p></figure></div>
+  </div>
+</section>
+
+<section id="carousels" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">One strip, cut into slides</p><h2>Carousel templates</h2></div>
+      <div>
+        <p>Four ready-made carousels. Each was drawn as one long strip, so the pattern runs on without a seam and the arrows and photos that cross a slide's edge carry on in the next one. Keep the slides in order and post them together. Every slide also comes blank.</p>
+        <label class="toggle" style="margin-top:1rem"><input type="checkbox" id="blankC"> Show blank versions</label>
+      </div>
+    </div>
+    <div class="car"><div class="car-head"><div class="meta"><h3>How-to guide</h3><span class="size">7 slides · 1080 × 1350</span></div><div class="car-nav"><button type="button" aria-label="Previous slides" data-dir="-1">←</button><button type="button" aria-label="Next slides" data-dir="1">→</button></div></div><p class="tp-sub">Blue lattice · numbered notes, arrows that lead to the next slide</p><div class="strip" tabindex="0" aria-label="How-to guide slides"><div class="slide"><img src="carousel-templates/guide/guide-01.png" data-full="carousel-templates/guide/guide-01.png" data-blank="carousel-templates/guide/blank/guide-01-blank.png" alt="How-to guide, slide 1" loading="lazy"></div><div class="slide"><img src="carousel-templates/guide/guide-02.png" data-full="carousel-templates/guide/guide-02.png" data-blank="carousel-templates/guide/blank/guide-02-blank.png" alt="How-to guide, slide 2" loading="lazy"></div><div class="slide"><img src="carousel-templates/guide/guide-03.png" data-full="carousel-templates/guide/guide-03.png" data-blank="carousel-templates/guide/blank/guide-03-blank.png" alt="How-to guide, slide 3" loading="lazy"></div><div class="slide"><img src="carousel-templates/guide/guide-04.png" data-full="carousel-templates/guide/guide-04.png" data-blank="carousel-templates/guide/blank/guide-04-blank.png" alt="How-to guide, slide 4" loading="lazy"></div><div class="slide"><img src="carousel-templates/guide/guide-05.png" data-full="carousel-templates/guide/guide-05.png" data-blank="carousel-templates/guide/blank/guide-05-blank.png" alt="How-to guide, slide 5" loading="lazy"></div><div class="slide"><img src="carousel-templates/guide/guide-06.png" data-full="carousel-templates/guide/guide-06.png" data-blank="carousel-templates/guide/blank/guide-06-blank.png" alt="How-to guide, slide 6" loading="lazy"></div><div class="slide"><img src="carousel-templates/guide/guide-07.png" data-full="carousel-templates/guide/guide-07.png" data-blank="carousel-templates/guide/blank/guide-07-blank.png" alt="How-to guide, slide 7" loading="lazy"></div></div><p class="dl">Example slides: <a href="carousel-templates/guide/guide-01.png" download>1</a> <a href="carousel-templates/guide/guide-02.png" download>2</a> <a href="carousel-templates/guide/guide-03.png" download>3</a> <a href="carousel-templates/guide/guide-04.png" download>4</a> <a href="carousel-templates/guide/guide-05.png" download>5</a> <a href="carousel-templates/guide/guide-06.png" download>6</a> <a href="carousel-templates/guide/guide-07.png" download>7</a> <span class="sep">·</span> Blank slides: <a href="carousel-templates/guide/blank/guide-01-blank.png" download>1</a> <a href="carousel-templates/guide/blank/guide-02-blank.png" download>2</a> <a href="carousel-templates/guide/blank/guide-03-blank.png" download>3</a> <a href="carousel-templates/guide/blank/guide-04-blank.png" download>4</a> <a href="carousel-templates/guide/blank/guide-05-blank.png" download>5</a> <a href="carousel-templates/guide/blank/guide-06-blank.png" download>6</a> <a href="carousel-templates/guide/blank/guide-07-blank.png" download>7</a></p></div><div class="car"><div class="car-head"><div class="meta"><h3>Myth or fact</h3><span class="size">6 slides · 1080 × 1350</span></div><div class="car-nav"><button type="button" aria-label="Previous slides" data-dir="-1">←</button><button type="button" aria-label="Next slides" data-dir="1">→</button></div></div><p class="tp-sub">Saffron grid · myth and fact bubbles with hand-drawn cross and tick</p><div class="strip" tabindex="0" aria-label="Myth or fact slides"><div class="slide"><img src="carousel-templates/myths/myths-01.png" data-full="carousel-templates/myths/myths-01.png" data-blank="carousel-templates/myths/blank/myths-01-blank.png" alt="Myth or fact, slide 1" loading="lazy"></div><div class="slide"><img src="carousel-templates/myths/myths-02.png" data-full="carousel-templates/myths/myths-02.png" data-blank="carousel-templates/myths/blank/myths-02-blank.png" alt="Myth or fact, slide 2" loading="lazy"></div><div class="slide"><img src="carousel-templates/myths/myths-03.png" data-full="carousel-templates/myths/myths-03.png" data-blank="carousel-templates/myths/blank/myths-03-blank.png" alt="Myth or fact, slide 3" loading="lazy"></div><div class="slide"><img src="carousel-templates/myths/myths-04.png" data-full="carousel-templates/myths/myths-04.png" data-blank="carousel-templates/myths/blank/myths-04-blank.png" alt="Myth or fact, slide 4" loading="lazy"></div><div class="slide"><img src="carousel-templates/myths/myths-05.png" data-full="carousel-templates/myths/myths-05.png" data-blank="carousel-templates/myths/blank/myths-05-blank.png" alt="Myth or fact, slide 5" loading="lazy"></div><div class="slide"><img src="carousel-templates/myths/myths-06.png" data-full="carousel-templates/myths/myths-06.png" data-blank="carousel-templates/myths/blank/myths-06-blank.png" alt="Myth or fact, slide 6" loading="lazy"></div></div><p class="dl">Example slides: <a href="carousel-templates/myths/myths-01.png" download>1</a> <a href="carousel-templates/myths/myths-02.png" download>2</a> <a href="carousel-templates/myths/myths-03.png" download>3</a> <a href="carousel-templates/myths/myths-04.png" download>4</a> <a href="carousel-templates/myths/myths-05.png" download>5</a> <a href="carousel-templates/myths/myths-06.png" download>6</a> <span class="sep">·</span> Blank slides: <a href="carousel-templates/myths/blank/myths-01-blank.png" download>1</a> <a href="carousel-templates/myths/blank/myths-02-blank.png" download>2</a> <a href="carousel-templates/myths/blank/myths-03-blank.png" download>3</a> <a href="carousel-templates/myths/blank/myths-04-blank.png" download>4</a> <a href="carousel-templates/myths/blank/myths-05-blank.png" download>5</a> <a href="carousel-templates/myths/blank/myths-06-blank.png" download>6</a></p></div><div class="car"><div class="car-head"><div class="meta"><h3>Event recap</h3><span class="size">6 slides · 1080 × 1350</span></div><div class="car-nav"><button type="button" aria-label="Previous slides" data-dir="-1">←</button><button type="button" aria-label="Next slides" data-dir="1">→</button></div></div><p class="tp-sub">Ink grid · photos, takeaways, quotes and the next event</p><div class="strip" tabindex="0" aria-label="Event recap slides"><div class="slide"><img src="carousel-templates/recap/recap-01.png" data-full="carousel-templates/recap/recap-01.png" data-blank="carousel-templates/recap/blank/recap-01-blank.png" alt="Event recap, slide 1" loading="lazy"></div><div class="slide"><img src="carousel-templates/recap/recap-02.png" data-full="carousel-templates/recap/recap-02.png" data-blank="carousel-templates/recap/blank/recap-02-blank.png" alt="Event recap, slide 2" loading="lazy"></div><div class="slide"><img src="carousel-templates/recap/recap-03.png" data-full="carousel-templates/recap/recap-03.png" data-blank="carousel-templates/recap/blank/recap-03-blank.png" alt="Event recap, slide 3" loading="lazy"></div><div class="slide"><img src="carousel-templates/recap/recap-04.png" data-full="carousel-templates/recap/recap-04.png" data-blank="carousel-templates/recap/blank/recap-04-blank.png" alt="Event recap, slide 4" loading="lazy"></div><div class="slide"><img src="carousel-templates/recap/recap-05.png" data-full="carousel-templates/recap/recap-05.png" data-blank="carousel-templates/recap/blank/recap-05-blank.png" alt="Event recap, slide 5" loading="lazy"></div><div class="slide"><img src="carousel-templates/recap/recap-06.png" data-full="carousel-templates/recap/recap-06.png" data-blank="carousel-templates/recap/blank/recap-06-blank.png" alt="Event recap, slide 6" loading="lazy"></div></div><p class="dl">Example slides: <a href="carousel-templates/recap/recap-01.png" download>1</a> <a href="carousel-templates/recap/recap-02.png" download>2</a> <a href="carousel-templates/recap/recap-03.png" download>3</a> <a href="carousel-templates/recap/recap-04.png" download>4</a> <a href="carousel-templates/recap/recap-05.png" download>5</a> <a href="carousel-templates/recap/recap-06.png" download>6</a> <span class="sep">·</span> Blank slides: <a href="carousel-templates/recap/blank/recap-01-blank.png" download>1</a> <a href="carousel-templates/recap/blank/recap-02-blank.png" download>2</a> <a href="carousel-templates/recap/blank/recap-03-blank.png" download>3</a> <a href="carousel-templates/recap/blank/recap-04-blank.png" download>4</a> <a href="carousel-templates/recap/blank/recap-05-blank.png" download>5</a> <a href="carousel-templates/recap/blank/recap-06-blank.png" download>6</a></p></div><div class="car"><div class="car-head"><div class="meta"><h3>Summit speakers</h3><span class="size">6 slides · 1080 × 1350</span></div><div class="car-nav"><button type="button" aria-label="Previous slides" data-dir="-1">←</button><button type="button" aria-label="Next slides" data-dir="1">→</button></div></div><p class="tp-sub">Sand lattice · one speaker per slide, ticket at the end</p><div class="strip" tabindex="0" aria-label="Summit speakers slides"><div class="slide"><img src="carousel-templates/speakers/speakers-01.png" data-full="carousel-templates/speakers/speakers-01.png" data-blank="carousel-templates/speakers/blank/speakers-01-blank.png" alt="Summit speakers, slide 1" loading="lazy"></div><div class="slide"><img src="carousel-templates/speakers/speakers-02.png" data-full="carousel-templates/speakers/speakers-02.png" data-blank="carousel-templates/speakers/blank/speakers-02-blank.png" alt="Summit speakers, slide 2" loading="lazy"></div><div class="slide"><img src="carousel-templates/speakers/speakers-03.png" data-full="carousel-templates/speakers/speakers-03.png" data-blank="carousel-templates/speakers/blank/speakers-03-blank.png" alt="Summit speakers, slide 3" loading="lazy"></div><div class="slide"><img src="carousel-templates/speakers/speakers-04.png" data-full="carousel-templates/speakers/speakers-04.png" data-blank="carousel-templates/speakers/blank/speakers-04-blank.png" alt="Summit speakers, slide 4" loading="lazy"></div><div class="slide"><img src="carousel-templates/speakers/speakers-05.png" data-full="carousel-templates/speakers/speakers-05.png" data-blank="carousel-templates/speakers/blank/speakers-05-blank.png" alt="Summit speakers, slide 5" loading="lazy"></div><div class="slide"><img src="carousel-templates/speakers/speakers-06.png" data-full="carousel-templates/speakers/speakers-06.png" data-blank="carousel-templates/speakers/blank/speakers-06-blank.png" alt="Summit speakers, slide 6" loading="lazy"></div></div><p class="dl">Example slides: <a href="carousel-templates/speakers/speakers-01.png" download>1</a> <a href="carousel-templates/speakers/speakers-02.png" download>2</a> <a href="carousel-templates/speakers/speakers-03.png" download>3</a> <a href="carousel-templates/speakers/speakers-04.png" download>4</a> <a href="carousel-templates/speakers/speakers-05.png" download>5</a> <a href="carousel-templates/speakers/speakers-06.png" download>6</a> <span class="sep">·</span> Blank slides: <a href="carousel-templates/speakers/blank/speakers-01-blank.png" download>1</a> <a href="carousel-templates/speakers/blank/speakers-02-blank.png" download>2</a> <a href="carousel-templates/speakers/blank/speakers-03-blank.png" download>3</a> <a href="carousel-templates/speakers/blank/speakers-04-blank.png" download>4</a> <a href="carousel-templates/speakers/blank/speakers-05-blank.png" download>5</a> <a href="carousel-templates/speakers/blank/speakers-06-blank.png" download>6</a></p></div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">The kit, moving</p><h2>Animations</h2></div>
+      <div>
+        <p>Short videos built from the same patterns, photos and paper pieces: six for launches and events, a set you can use any time, ten around your events and ten weekly post ideas. They have no sound, so add a track in Instagram or TikTok when you post.</p>
+        <p style="margin-top:.8rem">To make your own version, click <strong>Edit words</strong> under a video. Type in the boxes, or double-click the words in the video itself, swap the photos if you like, then click <strong>Download MP4</strong>. It all happens on this page, with no other app. Use Chrome or Edge. Your changes stay saved in this browser. Renaming? The <strong>Logo</strong> boxes in the same window change the words next to the logo mark on every animation, post, story and banner you download.</p>
+        <label class="toggle" style="margin-top:1rem"><input type="checkbox" id="moplay" checked> Play animations</label>
+      </div>
+    </div>
+    <div class="mos"><figure class="mo"><div class="frame" style="aspect-ratio:1 / 1"><video src="motion/logo-sting.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Logo sting animation"></video></div><div class="meta"><h3>Logo sting</h3><span class="size">1080 × 1080 · 5 s</span></div><p class="tp-sub">The star builds itself, the name slides in. Open or close any video with it.</p><p class="dl"><a href="motion/logo-sting.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/event-announcement.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Event announcement animation"></video></div><div class="meta"><h3>Event announcement</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">Title, falling polaroid, ticket card with the date. For feed posts.</p><p class="dl"><a href="motion/event-announcement.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/countdown-story.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Countdown animation"></video></div><div class="meta"><h3>Countdown</h3><span class="size">1080 × 1920 · 7 s</span></div><p class="tp-sub">The number rolls down to the days left. For stories, a few days before.</p><p class="dl"><a href="motion/countdown-story.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/product-tip.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Product tip animation"></video></div><div class="meta"><h3>Product tip</h3><span class="size">1080 × 1350 · 10 s</span></div><p class="tp-sub">Numbered note, the tip, three points that tick off one by one.</p><p class="dl"><a href="motion/product-tip.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/myth-fact.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Myth or fact animation"></video></div><div class="meta"><h3>Myth or fact</h3><span class="size">1080 × 1350 · 9 s</span></div><p class="tp-sub">The myth gets crossed out, blue floods in, the fact lands.</p><p class="dl"><a href="motion/myth-fact.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/join-reel.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Join the community animation"></video></div><div class="meta"><h3>Join the community</h3><span class="size">1080 × 1920 · 11.5 s</span></div><p class="tp-sub">Photos fly in, the events roll by, logo and “Link in bio”. For reels.</p><p class="dl"><a href="motion/join-reel.mp4" download>Download MP4</a></p></figure></div>
+
+    <div class="hl-tpl-head" style="margin-top:5rem"><h3>Use any time</h3></div>
+    <p class="tp-sub" style="max-width:46rem;margin:.5rem 0 2rem">Evergreen pieces with no date in them: quotes, numbers, questions, greetings, teasers, wrap-ups, looping backgrounds and an end card. Change the words with <strong>Edit words</strong>. The pattern loops have no words: put your text on top in Instagram.</p>
+    <div class="mos"><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/quote-card.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Quote animation"></video></div><div class="meta"><h3>Quote</h3><span class="size">1080 × 1350 · 9 s</span></div><p class="tp-sub">A member’s words light up line by line, then their photo and name land.</p><p class="dl"><a href="motion/quote-card.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/big-news.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Big news animation"></video></div><div class="meta"><h3>Big news</h3><span class="size">1080 × 1350 · 7 s</span></div><p class="tp-sub">Circled kicker, a bold headline, one underlined word. For any announcement.</p><p class="dl"><a href="motion/big-news.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/number-count.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Number count-up animation"></video></div><div class="meta"><h3>Number count-up</h3><span class="size">1080 × 1350 · 7 s</span></div><p class="tp-sub">Any number counts up from zero. Members, events, years: change the number and the label.</p><p class="dl"><a href="motion/number-count.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/question-post.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Question animation"></video></div><div class="meta"><h3>Question</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">A question and two answer bubbles, then “Tell us in the comments”.</p><p class="dl"><a href="motion/question-post.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/event-wrap-up.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Event wrap-up animation"></video></div><div class="meta"><h3>Event wrap-up</h3><span class="size">1080 × 1920 · 8 s</span></div><p class="tp-sub">“That’s a wrap!” and three photos dropping in. For the story after an event.</p><p class="dl"><a href="motion/event-wrap-up.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:1 / 1"><video src="motion/greeting.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Greeting animation"></video></div><div class="meta"><h3>Greeting</h3><span class="size">1080 × 1080 · 6 s</span></div><p class="tp-sub">Eid, Ramadan, Yennayer, new year: change the greeting and the Arabic line.</p><p class="dl"><a href="motion/greeting.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/coming-soon.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Coming soon animation"></video></div><div class="meta"><h3>Coming soon</h3><span class="size">1080 × 1920 · 7 s</span></div><p class="tp-sub">A teaser before you can say more. Title, polaroid, a “Soon” sticky note.</p><p class="dl"><a href="motion/coming-soon.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:16 / 9"><video src="motion/end-card.mp4" muted loop playsinline autoplay preload="metadata" aria-label="End card animation"></video></div><div class="meta"><h3>End card</h3><span class="size">1920 × 1080 · 7 s</span></div><p class="tp-sub">Logo, tagline and “Join us”. Put it at the end of any longer video.</p><p class="dl"><a href="motion/end-card.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/loop-blue-story.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Pattern loop, blue animation"></video></div><div class="meta"><h3>Pattern loop, blue</h3><span class="size">1080 × 1920 · 8 s</span></div><p class="tp-sub">The lattice drifting and looping. A moving background for stories: type on top in Instagram.</p><p class="dl"><a href="motion/loop-blue-story.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/loop-sand-post.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Pattern loop, sand animation"></video></div><div class="meta"><h3>Pattern loop, sand</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">The star grid on sand, looping. Behind text, quotes or a photo.</p><p class="dl"><a href="motion/loop-sand-post.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:16 / 9"><video src="motion/loop-ink-wide.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Pattern loop, night ink animation"></video></div><div class="meta"><h3>Pattern loop, night ink</h3><span class="size">1920 × 1080 · 8 s</span></div><p class="tp-sub">The night-ink lattice, looping. For YouTube, LinkedIn video and screens at events.</p><p class="dl"><a href="motion/loop-ink-wide.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame mo-over" style="aspect-ratio:16 / 9"><video src="motion/name-tag-overlay.webm" muted loop playsinline autoplay preload="metadata" aria-label="Name tag overlay animation"></video></div><div class="meta"><h3>Name tag overlay</h3><span class="size">1920 × 1080 · 6 s · transparent</span></div><p class="tp-sub">A name card that slides in and out. Lay it over a talk or interview clip in your video editor.</p><p class="dl"><a href="motion/name-tag-overlay.mov" download>MOV (Premiere, Final Cut, CapCut)</a> · <a href="motion/name-tag-overlay.webm" download>WebM</a></p></figure></div>
+
+    <div class="hl-tpl-head" style="margin-top:5rem"><h3>Around your events</h3></div>
+    <p class="tp-sub" style="max-width:46rem;margin:.5rem 0 2rem">From the call for speakers to the replay: one for every step of an event. Change the names, dates and numbers with <strong>Edit words</strong>.</p>
+    <div class="mos"><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/speaker-announcement.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Speaker announcement animation"></video></div><div class="meta"><h3>Speaker announcement</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">Photo, name and role on a card, then the talk title and date. Introduce each speaker.</p><p class="dl"><a href="motion/speaker-announcement.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/event-agenda.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Event agenda animation"></video></div><div class="meta"><h3>Event agenda</h3><span class="size">1080 × 1920 · 9 s</span></div><p class="tp-sub">Four times and four items tick in one by one. For the story the day before.</p><p class="dl"><a href="motion/event-agenda.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/reminder-tomorrow.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Reminder: tomorrow animation"></video></div><div class="meta"><h3>Reminder: tomorrow</h3><span class="size">1080 × 1920 · 7 s</span></div><p class="tp-sub">A big “Tomorrow!”, the title and a ticket with the time and place.</p><p class="dl"><a href="motion/reminder-tomorrow.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/registrations-open.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Registrations open animation"></video></div><div class="meta"><h3>Registrations open</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">The seat count rolls up next to a photo of the last edition, then “Register now”.</p><p class="dl"><a href="motion/registrations-open.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:1 / 1"><video src="motion/sold-out.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Sold out animation"></video></div><div class="meta"><h3>Sold out</h3><span class="size">1080 × 1080 · 6 s</span></div><p class="tp-sub">A “Full” stamp slams onto the photo. Point people to the waiting list.</p><p class="dl"><a href="motion/sold-out.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/live-now.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Live now animation"></video></div><div class="meta"><h3>Live now</h3><span class="size">1080 × 1920 · 7 s</span></div><p class="tp-sub">A “Live now” badge, the topic and the speaker. For the moment you go live.</p><p class="dl"><a href="motion/live-now.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/call-for-speakers.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Call for speakers animation"></video></div><div class="meta"><h3>Call for speakers</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">A speech bubble, a polaroid saying “You, next month” and the deadline. Find speakers.</p><p class="dl"><a href="motion/call-for-speakers.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/event-in-numbers.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Event in numbers animation"></video></div><div class="meta"><h3>Event in numbers</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">Three numbers count up: people, talks, coffees. For the post after an event.</p><p class="dl"><a href="motion/event-in-numbers.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:16 / 9"><video src="motion/thanks-partners.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Thanks, partners animation"></video></div><div class="meta"><h3>Thanks, partners</h3><span class="size">1920 × 1080 · 7 s</span></div><p class="tp-sub">Four partner names pop in, then a thank-you. For LinkedIn and the end of a recap.</p><p class="dl"><a href="motion/thanks-partners.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:16 / 9"><video src="motion/replay-available.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Replay available animation"></video></div><div class="meta"><h3>Replay available</h3><span class="size">1920 × 1080 · 7 s</span></div><p class="tp-sub">The talk title, a photo with a play button, “Watch it”. For YouTube and LinkedIn.</p><p class="dl"><a href="motion/replay-available.mp4" download>Download MP4</a></p></figure></div>
+
+    <div class="hl-tpl-head" style="margin-top:5rem"><h3>Weekly post ideas</h3></div>
+    <p class="tp-sub" style="max-width:46rem;margin:.5rem 0 2rem">Ten formats to keep the feed going between events: polls, tips, picks, members and challenges. Write a new one each week with <strong>Edit words</strong>.</p>
+    <div class="mos"><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/this-or-that.mp4" muted loop playsinline autoplay preload="metadata" aria-label="This or that animation"></video></div><div class="meta"><h3>This or that</h3><span class="size">1080 × 1350 · 7 s</span></div><p class="tp-sub">Two choices side by side and “Comment A or B”. Easy engagement.</p><p class="dl"><a href="motion/this-or-that.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/hot-take.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Hot take animation"></video></div><div class="meta"><h3>Hot take</h3><span class="size">1080 × 1350 · 7 s</span></div><p class="tp-sub">A bold opinion with Agree and Disagree buttons. Gets people talking.</p><p class="dl"><a href="motion/hot-take.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/tool-of-the-week.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Tool of the week animation"></video></div><div class="meta"><h3>Tool of the week</h3><span class="size">1080 × 1350 · 9 s</span></div><p class="tp-sub">A tool on a sticky note and three reasons it helps. Share what the team uses.</p><p class="dl"><a href="motion/tool-of-the-week.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/book-pick.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Book pick animation"></video></div><div class="meta"><h3>Book pick</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">A book drops in with the title, author and why it is worth reading.</p><p class="dl"><a href="motion/book-pick.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/member-spotlight.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Member spotlight animation"></video></div><div class="meta"><h3>Member spotlight</h3><span class="size">1080 × 1920 · 9 s</span></div><p class="tp-sub">A member’s photo, name and role, and their answer to one question.</p><p class="dl"><a href="motion/member-spotlight.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/opportunity.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Opportunity animation"></video></div><div class="meta"><h3>Opportunity</h3><span class="size">1080 × 1350 · 8 s</span></div><p class="tp-sub">A job, internship or call, with three tags and “Apply”. Share openings.</p><p class="dl"><a href="motion/opportunity.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:4 / 5"><video src="motion/do-dont.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Do and don’t animation"></video></div><div class="meta"><h3>Do and don’t</h3><span class="size">1080 × 1350 · 9 s</span></div><p class="tp-sub">Three dos get ticked, three don’ts get crossed. Any topic, quick to read.</p><p class="dl"><a href="motion/do-dont.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/how-to-steps.mp4" muted loop playsinline autoplay preload="metadata" aria-label="How-to in 3 steps animation"></video></div><div class="meta"><h3>How-to in 3 steps</h3><span class="size">1080 × 1920 · 10 s</span></div><p class="tp-sub">Three numbered steps land one after another. Save-worthy tips.</p><p class="dl"><a href="motion/how-to-steps.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:1 / 1"><video src="motion/word-of-the-week.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Word of the week animation"></video></div><div class="meta"><h3>Word of the week</h3><span class="size">1080 × 1080 · 7 s</span></div><p class="tp-sub">A product word, underlined, with a plain meaning. MVP, churn, roadmap…</p><p class="dl"><a href="motion/word-of-the-week.mp4" download>Download MP4</a></p></figure><figure class="mo"><div class="frame" style="aspect-ratio:9 / 16"><video src="motion/weekly-challenge.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Weekly challenge animation"></video></div><div class="meta"><h3>Weekly challenge</h3><span class="size">1080 × 1920 · 8 s</span></div><p class="tp-sub">A numbered challenge and the hashtag to post with. Get members making.</p><p class="dl"><a href="motion/weekly-challenge.mp4" download>Download MP4</a></p></figure></div>
+  </div>
+</section>
+
+<section id="banners" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">For events, on paper and on screens</p><h2>Banners</h2></div>
+      <div>
+        <p>A stand banner for the entrance, a stage banner, covers for event pages, a welcome screen for the projector and a newsletter header. Click <strong>Edit words</strong> to put in your own event, swap the photo and download a PNG.</p>
+        <p style="margin-top:.8rem">The stand banner comes in the two sizes print shops in Algiers use most: roll-up 85 × 200 cm and X-banner 80 × 180 cm. In <strong>Edit words</strong> you can also type any other size: the layout stretches to fit. Print files come out at about 100 dpi, which is what large-format printers ask for.</p>
+      </div>
+    </div>
+    <div class="bns">
+      <figure class="bn bn-tall" data-edit="banner-stand"><div class="frame"><img src="banners/preview/banner-rollup-85x200.jpg" alt="Stand banner" loading="lazy"></div><div class="meta"><h3>Stand banner</h3><span class="size">Roll-up 85 × 200 cm · X-banner 80 × 180 cm</span></div><p class="tp-sub">For the entrance. Keep the bottom 15 cm free of words: the stand’s base hides it.</p><p class="dl"><a href="banners/banner-rollup-85x200.png" download>Roll-up PNG</a> · <a href="banners/banner-xbanner-80x180.png" download>X-banner PNG</a></p></figure>
+      <div class="bn-rest">
+        <figure class="bn" data-edit="banner-event-cover"><div class="frame"><img src="banners/preview/banner-event-cover.jpg" alt="Event cover" loading="lazy"></div><div class="meta"><h3>Event cover</h3><span class="size">1920 × 1080</span></div><p class="tp-sub">LinkedIn and Facebook events, Meetup, YouTube. Facebook trims a thin strip top and bottom, so nothing sits at the edges.</p><p class="dl"><a href="banners/banner-event-cover.png" download>Download PNG</a></p></figure>
+        <figure class="bn" data-edit="banner-welcome"><div class="frame"><img src="banners/preview/banner-welcome.jpg" alt="Welcome screen" loading="lazy"></div><div class="meta"><h3>Welcome screen</h3><span class="size">1920 × 1080</span></div><p class="tp-sub">On the projector or TV as people arrive: the event, the Wi-Fi and the hashtag.</p><p class="dl"><a href="banners/banner-welcome.png" download>Download PNG</a></p></figure>
+        <figure class="bn" data-edit="banner-event-page"><div class="frame"><img src="banners/preview/banner-event-page.jpg" alt="Event page banner" loading="lazy"></div><div class="meta"><h3>Event page banner</h3><span class="size">2160 × 1080</span></div><p class="tp-sub">For Eventbrite and other ticketing pages.</p><p class="dl"><a href="banners/banner-event-page.png" download>Download PNG</a></p></figure>
+        <figure class="bn" data-edit="banner-newsletter"><div class="frame"><img src="banners/preview/banner-newsletter.jpg" alt="Newsletter header" loading="lazy"></div><div class="meta"><h3>Newsletter header</h3><span class="size">1200 × 400 · exports at 2400 × 800</span></div><p class="tp-sub">The top of an email or newsletter. Twice the size, so it stays sharp on phones.</p><p class="dl"><a href="banners/banner-newsletter.png" download>Download PNG</a></p></figure>
+        <figure class="bn bn-wide" data-edit="banner-stage"><div class="frame"><img src="banners/preview/banner-stage.jpg" alt="Stage banner" loading="lazy"></div><div class="meta"><h3>Stage banner</h3><span class="size">300 × 100 cm · 6000 × 2000 px</span></div><p class="tp-sub">Behind the speakers or on the front of the table.</p><p class="dl"><a href="banners/banner-stage.png" download>Download PNG</a></p></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="posts">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">For quick posts in Canva or Figma</p><h2>Post backgrounds</h2></div>
+      <p>Just the logo at the top, nothing else. Portrait (1080 × 1350) works best on Instagram and LinkedIn; square is for Facebook and WhatsApp.</p>
+    </div>
+    <div class="posts">
+      <figure><div class="frame"><img src="post-backgrounds/post-blue-1080x1350.png" alt="Blue portrait background"></div><p class="dl"><a href="post-backgrounds/post-blue-1080x1350.png" download>Blue · 4:5</a></p></figure>
+      <figure><div class="frame"><img src="post-backgrounds/post-sand-1080x1350.png" alt="Sand portrait background"></div><p class="dl"><a href="post-backgrounds/post-sand-1080x1350.png" download>Sand · 4:5</a></p></figure>
+      <figure><div class="frame"><img src="post-backgrounds/post-saffron-1080x1350.png" alt="Saffron portrait background"></div><p class="dl"><a href="post-backgrounds/post-saffron-1080x1350.png" download>Saffron · 4:5</a></p></figure>
+      <figure><div class="frame"><img src="post-backgrounds/post-blue-1080x1080.png" alt="Blue square background"></div><p class="dl"><a href="post-backgrounds/post-blue-1080x1080.png" download>Blue · 1:1</a></p></figure>
+      <figure><div class="frame"><img src="post-backgrounds/post-sand-1080x1080.png" alt="Sand square background"></div><p class="dl"><a href="post-backgrounds/post-sand-1080x1080.png" download>Sand · 1:1</a></p></figure>
+      <figure><div class="frame"><img src="post-backgrounds/post-saffron-1080x1080.png" alt="Saffron square background"></div><p class="dl"><a href="post-backgrounds/post-saffron-1080x1080.png" download>Saffron · 1:1</a></p></figure>
+    </div>
+  </div>
+</section>
+
+<section id="patterns" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">From the zellige tiles of the Casbah</p><h2>Background patterns</h2></div>
+      <p>Two seamless patterns built from the Makers Star, kept faint so text and photos sit on top. The tile SVG repeats without seams in Figma or Illustrator; the PNGs are ready-made backgrounds for posts (1080 × 1350), stories (1080 × 1920) and slides (1920 × 1080).</p>
+    </div>
+    <div class="pats">
+      <h3 class="group">Star grid · quiet, for busy designs</h3><figure class="pat"><div class="sw-p" style="--t:60px;background-image:url(patterns/tiles/star-grid-blue-tile.svg)"></div><div class="meta"><h3>Blue</h3></div><p class="dl"><a href="patterns/tiles/star-grid-blue-tile.svg" download>Tile SVG</a><a href="patterns/png/star-grid-blue-post-1080x1350.png" download>Post</a><a href="patterns/png/star-grid-blue-story-1080x1920.png" download>Story</a><a href="patterns/png/star-grid-blue-wide-1920x1080.png" download>Wide</a></p></figure><figure class="pat"><div class="sw-p" style="--t:60px;background-image:url(patterns/tiles/star-grid-ink-tile.svg)"></div><div class="meta"><h3>Night ink</h3></div><p class="dl"><a href="patterns/tiles/star-grid-ink-tile.svg" download>Tile SVG</a><a href="patterns/png/star-grid-ink-post-1080x1350.png" download>Post</a><a href="patterns/png/star-grid-ink-story-1080x1920.png" download>Story</a><a href="patterns/png/star-grid-ink-wide-1920x1080.png" download>Wide</a></p></figure><figure class="pat"><div class="sw-p" style="--t:60px;background-image:url(patterns/tiles/star-grid-sand-tile.svg)"></div><div class="meta"><h3>Sand</h3></div><p class="dl"><a href="patterns/tiles/star-grid-sand-tile.svg" download>Tile SVG</a><a href="patterns/png/star-grid-sand-post-1080x1350.png" download>Post</a><a href="patterns/png/star-grid-sand-story-1080x1920.png" download>Story</a><a href="patterns/png/star-grid-sand-wide-1920x1080.png" download>Wide</a></p></figure><figure class="pat"><div class="sw-p" style="--t:60px;background-image:url(patterns/tiles/star-grid-saffron-tile.svg)"></div><div class="meta"><h3>Saffron</h3></div><p class="dl"><a href="patterns/tiles/star-grid-saffron-tile.svg" download>Tile SVG</a><a href="patterns/png/star-grid-saffron-post-1080x1350.png" download>Post</a><a href="patterns/png/star-grid-saffron-story-1080x1920.png" download>Story</a><a href="patterns/png/star-grid-saffron-wide-1920x1080.png" download>Wide</a></p></figure>
+      <h3 class="group">Zellige lattice · with saffron tiles, for covers and title cards</h3><figure class="pat"><div class="sw-p" style="--t:80px;background-image:url(patterns/tiles/zellige-lattice-blue-tile.svg)"></div><div class="meta"><h3>Blue</h3></div><p class="dl"><a href="patterns/tiles/zellige-lattice-blue-tile.svg" download>Tile SVG</a><a href="patterns/png/zellige-lattice-blue-post-1080x1350.png" download>Post</a><a href="patterns/png/zellige-lattice-blue-story-1080x1920.png" download>Story</a><a href="patterns/png/zellige-lattice-blue-wide-1920x1080.png" download>Wide</a></p></figure><figure class="pat"><div class="sw-p" style="--t:80px;background-image:url(patterns/tiles/zellige-lattice-ink-tile.svg)"></div><div class="meta"><h3>Night ink</h3></div><p class="dl"><a href="patterns/tiles/zellige-lattice-ink-tile.svg" download>Tile SVG</a><a href="patterns/png/zellige-lattice-ink-post-1080x1350.png" download>Post</a><a href="patterns/png/zellige-lattice-ink-story-1080x1920.png" download>Story</a><a href="patterns/png/zellige-lattice-ink-wide-1920x1080.png" download>Wide</a></p></figure><figure class="pat"><div class="sw-p" style="--t:80px;background-image:url(patterns/tiles/zellige-lattice-sand-tile.svg)"></div><div class="meta"><h3>Sand</h3></div><p class="dl"><a href="patterns/tiles/zellige-lattice-sand-tile.svg" download>Tile SVG</a><a href="patterns/png/zellige-lattice-sand-post-1080x1350.png" download>Post</a><a href="patterns/png/zellige-lattice-sand-story-1080x1920.png" download>Story</a><a href="patterns/png/zellige-lattice-sand-wide-1920x1080.png" download>Wide</a></p></figure><figure class="pat"><div class="sw-p" style="--t:80px;background-image:url(patterns/tiles/zellige-lattice-saffron-tile.svg)"></div><div class="meta"><h3>Saffron</h3></div><p class="dl"><a href="patterns/tiles/zellige-lattice-saffron-tile.svg" download>Tile SVG</a><a href="patterns/png/zellige-lattice-saffron-post-1080x1350.png" download>Post</a><a href="patterns/png/zellige-lattice-saffron-story-1080x1920.png" download>Story</a><a href="patterns/png/zellige-lattice-saffron-wide-1920x1080.png" download>Wide</a></p></figure>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">The scrapbook, in pieces</p><h2>Design components</h2></div>
+      <p>The same building blocks as the website and the posts, on transparent backgrounds. Drop them into Canva, Figma or PowerPoint and tilt them a few degrees. Photos go behind the polaroid frames: the window is see-through. PNGs are exported at double size so they stay sharp.</p>
+    </div>
+    <div class="comp-group"><h3>Paper</h3><div class="comps"><div class="comp "><div class="stage st-blue"><img src="components/png/polaroid-portrait.png" alt="" loading="lazy"></div><div class="row"><b>Polaroid · portrait</b><span><a href="components/svg/polaroid-portrait.svg" download>SVG</a><a href="components/png/polaroid-portrait.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-blue"><img src="components/png/polaroid-landscape.png" alt="" loading="lazy"></div><div class="row"><b>Polaroid · landscape</b><span><a href="components/svg/polaroid-landscape.svg" download>SVG</a><a href="components/png/polaroid-landscape.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-sand"><img src="components/png/polaroid-square.png" alt="" loading="lazy"></div><div class="row"><b>Polaroid · square, no tape</b><span><a href="components/svg/polaroid-square.svg" download>SVG</a><a href="components/png/polaroid-square.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-sand"><img src="components/png/sticky-note-saffron.png" alt="" loading="lazy"></div><div class="row"><b>Sticky note · saffron</b><span><a href="components/svg/sticky-note-saffron.svg" download>SVG</a><a href="components/png/sticky-note-saffron.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-sand"><img src="components/png/sticky-note-white.png" alt="" loading="lazy"></div><div class="row"><b>Sticky note · white</b><span><a href="components/svg/sticky-note-white.svg" download>SVG</a><a href="components/png/sticky-note-white.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-sand"><img src="components/png/sticky-note-blue.png" alt="" loading="lazy"></div><div class="row"><b>Sticky note · blue</b><span><a href="components/svg/sticky-note-blue.svg" download>SVG</a><a href="components/png/sticky-note-blue.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-blue"><img src="components/png/ticket-card.png" alt="" loading="lazy"></div><div class="row"><b>Ticket card</b><span><a href="components/svg/ticket-card.svg" download>SVG</a><a href="components/png/ticket-card.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-sand"><img src="components/png/speech-bubble-white.png" alt="" loading="lazy"></div><div class="row"><b>Speech bubble · white</b><span><a href="components/svg/speech-bubble-white.svg" download>SVG</a><a href="components/png/speech-bubble-white.png" download>PNG</a></span></div></div><div class="comp "><div class="stage st-sand"><img src="components/png/speech-bubble-blue.png" alt="" loading="lazy"></div><div class="row"><b>Speech bubble · blue</b><span><a href="components/svg/speech-bubble-blue.svg" download>SVG</a><a href="components/png/speech-bubble-blue.png" download>PNG</a></span></div></div></div></div>
+    <div class="comp-group"><h3>Tape, markers &amp; stickers</h3><div class="comps eight"><div class="comp sm"><div class="stage st-sand"><img src="components/png/tape-saffron.png" alt="" loading="lazy"></div><div class="row"><b>Tape · saffron</b><span><a href="components/svg/tape-saffron.svg" download>SVG</a><a href="components/png/tape-saffron.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-blue"><img src="components/png/tape-white.png" alt="" loading="lazy"></div><div class="row"><b>Tape · white</b><span><a href="components/svg/tape-white.svg" download>SVG</a><a href="components/png/tape-white.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-sand"><img src="components/png/tape-blue.png" alt="" loading="lazy"></div><div class="row"><b>Tape · blue</b><span><a href="components/svg/tape-blue.svg" download>SVG</a><a href="components/png/tape-blue.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-sand"><img src="components/png/marker-saffron.png" alt="" loading="lazy"></div><div class="row"><b>Marker · saffron</b><span><a href="components/svg/marker-saffron.svg" download>SVG</a><a href="components/png/marker-saffron.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-sand"><img src="components/png/marker-blue.png" alt="" loading="lazy"></div><div class="row"><b>Marker · blue</b><span><a href="components/svg/marker-blue.svg" download>SVG</a><a href="components/png/marker-blue.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-sand"><img src="components/png/sticker-star-blue.png" alt="" loading="lazy"></div><div class="row"><b>Star sticker · blue</b><span><a href="components/svg/sticker-star-blue.svg" download>SVG</a><a href="components/png/sticker-star-blue.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-blue"><img src="components/png/sticker-star-saffron.png" alt="" loading="lazy"></div><div class="row"><b>Star sticker · saffron</b><span><a href="components/svg/sticker-star-saffron.svg" download>SVG</a><a href="components/png/sticker-star-saffron.png" download>PNG</a></span></div></div><div class="comp sm"><div class="stage st-sand"><img src="components/png/sticker-star-ink.png" alt="" loading="lazy"></div><div class="row"><b>Star sticker · ink</b><span><a href="components/svg/sticker-star-ink.svg" download>SVG</a><a href="components/png/sticker-star-ink.png" download>PNG</a></span></div></div></div></div>
+    <div class="comp-group"><h3>Hand-drawn marks · saffron, white and blue</h3><div class="comps"><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-underline-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Underline</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-underline-saffron.svg" download>SVG</a><a href="components/png/hand-underline-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-underline-white.svg" download>SVG</a><a href="components/png/hand-underline-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-underline-blue.svg" download>SVG</a><a href="components/png/hand-underline-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-double-underline-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Double underline</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-double-underline-saffron.svg" download>SVG</a><a href="components/png/hand-double-underline-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-double-underline-white.svg" download>SVG</a><a href="components/png/hand-double-underline-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-double-underline-blue.svg" download>SVG</a><a href="components/png/hand-double-underline-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-circle-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Circle</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-circle-saffron.svg" download>SVG</a><a href="components/png/hand-circle-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-circle-white.svg" download>SVG</a><a href="components/png/hand-circle-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-circle-blue.svg" download>SVG</a><a href="components/png/hand-circle-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-arrow-curve-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Arrow · curve</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-arrow-curve-saffron.svg" download>SVG</a><a href="components/png/hand-arrow-curve-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-arrow-curve-white.svg" download>SVG</a><a href="components/png/hand-arrow-curve-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-arrow-curve-blue.svg" download>SVG</a><a href="components/png/hand-arrow-curve-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-arrow-loop-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Arrow · loop</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-arrow-loop-saffron.svg" download>SVG</a><a href="components/png/hand-arrow-loop-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-arrow-loop-white.svg" download>SVG</a><a href="components/png/hand-arrow-loop-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-arrow-loop-blue.svg" download>SVG</a><a href="components/png/hand-arrow-loop-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-arrow-down-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Arrow · down</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-arrow-down-saffron.svg" download>SVG</a><a href="components/png/hand-arrow-down-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-arrow-down-white.svg" download>SVG</a><a href="components/png/hand-arrow-down-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-arrow-down-blue.svg" download>SVG</a><a href="components/png/hand-arrow-down-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-check-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Tick</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-check-saffron.svg" download>SVG</a><a href="components/png/hand-check-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-check-white.svg" download>SVG</a><a href="components/png/hand-check-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-check-blue.svg" download>SVG</a><a href="components/png/hand-check-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-cross-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Cross</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-cross-saffron.svg" download>SVG</a><a href="components/png/hand-cross-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-cross-white.svg" download>SVG</a><a href="components/png/hand-cross-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-cross-blue.svg" download>SVG</a><a href="components/png/hand-cross-blue.png" download>PNG</a></span></div></div><div class="comp"><div class="stage st-blue" style="min-height:9rem"><img src="components/png/hand-emphasis-saffron.png" alt="" loading="lazy" style="max-height:6rem"></div><div class="row"><b>Emphasis lines</b></div><div class="row" style="margin-top:.2rem"><span><i>Saffron</i><a href="components/svg/hand-emphasis-saffron.svg" download>SVG</a><a href="components/png/hand-emphasis-saffron.png" download>PNG</a><i>White</i><a href="components/svg/hand-emphasis-white.svg" download>SVG</a><a href="components/png/hand-emphasis-white.png" download>PNG</a><i>Blue</i><a href="components/svg/hand-emphasis-blue.svg" download>SVG</a><a href="components/png/hand-emphasis-blue.png" download>PNG</a></span></div></div></div></div>
+  </div>
+</section>
+
+<section id="logos" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">SVG for print and design, PNG for everything else</p><h2>Logo pack</h2></div>
+      <p>The Makers Star comes from zellige tilework: two overlapping squares with a saffron centre. Use the colour logo on light grounds and the white one on blue or ink. To change the name or the small line, click <strong>Edit words</strong> on a logo and download it on its own.</p>
+    </div>
+    <div class="logos">
+      <div class="tile t-white" data-logo="horizontal-color"><div class="art"><img src="logos/svg/logo-horizontal-color.svg" alt=""></div><div class="row"><b>Horizontal · colour</b><span><a href="logos/svg/logo-horizontal-color.svg" download>SVG</a><a href="logos/png/logo-horizontal-color.png" download>PNG</a></span></div></div>
+      <div class="tile t-blue" data-logo="horizontal-white"><div class="art"><img src="logos/svg/logo-horizontal-white.svg" alt=""></div><div class="row"><b>Horizontal · white</b><span><a href="logos/svg/logo-horizontal-white.svg" download>SVG</a><a href="logos/png/logo-horizontal-white.png" download>PNG</a></span></div></div>
+      <div class="tile t-saff" data-logo="horizontal-black"><div class="art"><img src="logos/svg/logo-horizontal-black.svg" alt=""></div><div class="row"><b>Horizontal · black</b><span><a href="logos/svg/logo-horizontal-black.svg" download>SVG</a><a href="logos/png/logo-horizontal-black.png" download>PNG</a></span></div></div>
+      <div class="tile t-white" data-logo="stacked-color"><div class="art"><img class="stk" src="logos/svg/logo-stacked-color.svg" alt=""></div><div class="row"><b>Stacked · colour</b><span><a href="logos/svg/logo-stacked-color.svg" download>SVG</a><a href="logos/png/logo-stacked-color.png" download>PNG</a></span></div></div>
+      <div class="tile t-ink" data-logo="stacked-white"><div class="art"><img class="stk" src="logos/svg/logo-stacked-white.svg" alt=""></div><div class="row"><b>Stacked · white</b><span><a href="logos/svg/logo-stacked-white.svg" download>SVG</a><a href="logos/png/logo-stacked-white.png" download>PNG</a></span></div></div>
+      <div class="tile t-white"><div class="art"><img src="logos/svg/logo-arabic-color.svg" alt=""></div><div class="row"><b class="ar">مجتمع صنّاع المنتجات</b><span><a href="logos/svg/logo-arabic-color.svg" download>SVG</a><a href="logos/png/logo-arabic-color.png" download>PNG</a></span></div></div>
+      <div class="tile sm t-white"><div class="art"><img src="logos/svg/mark-color.svg" alt=""></div><div class="row"><b>Star · colour</b><span><a href="logos/svg/mark-color.svg" download>SVG</a><a href="logos/png/mark-color-1024.png" download>PNG</a></span></div></div>
+      <div class="tile sm t-blue"><div class="art"><img src="logos/svg/mark-white.svg" alt=""></div><div class="row"><b>Star · white</b><span><a href="logos/svg/mark-white.svg" download>SVG</a><a href="logos/png/mark-white-1024.png" download>PNG</a></span></div></div>
+      <div class="tile sm t-ink"><div class="art"><img src="logos/svg/mark-on-dark.svg" alt=""></div><div class="row"><b>Star · on dark</b><span><a href="logos/svg/mark-on-dark.svg" download>SVG</a><a href="logos/png/mark-on-dark-1024.png" download>PNG</a></span></div></div>
+      <div class="tile sm t-sand" style="outline:1px solid var(--line);outline-offset:-1px"><div class="art"><img src="logos/svg/app-icon.svg" alt=""></div><div class="row"><b>App icon</b><span><a href="logos/svg/app-icon.svg" download>SVG</a><a href="logos/png/app-icon-1024.png" download>PNG</a></span></div></div>
+    </div>
+    <p class="dl" style="margin-top:1.5rem">More in the pack: black and one-colour white stars, the PMC monogram and favicons. <a href="https://github.com/Fares00T/product-makers-social-kit/releases/latest/download/Product-Makers-social-kit.zip">Download everything</a></p>
+  </div>
+</section>
+
+<section id="colour">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">Algiers light, Sahara warmth</p><h2>Colour &amp; type</h2></div>
+      <p>Blue does most of the work. Saffron is the accent: tape, underlines, one word. Clay is for the Summit and cedar is for online talks. Click a colour to copy its code.</p>
+    </div>
+    <div class="swatches">
+      <button class="sw" style="background:#1648C9" data-hex="#1648C9"><em>Copy</em><b>Casbah blue</b><span>#1648C9</span></button>
+      <button class="sw dark-t" style="background:#F4A51C" data-hex="#F4A51C"><em>Copy</em><b>Saffron</b><span>#F4A51C</span></button>
+      <button class="sw" style="background:#0C1A2E" data-hex="#0C1A2E"><em>Copy</em><b>Night ink</b><span>#0C1A2E</span></button>
+      <button class="sw dark-t" style="background:#F6F3EC" data-hex="#F6F3EC"><em>Copy</em><b>Sand</b><span>#F6F3EC</span></button>
+      <button class="sw" style="background:#B4471F" data-hex="#B4471F"><em>Copy</em><b>Clay</b><span>#B4471F</span></button>
+      <button class="sw" style="background:#1F6B52" data-hex="#1F6B52"><em>Copy</em><b>Cedar</b><span>#1F6B52</span></button>
+    </div>
+    <div class="types">
+      <div><p class="sample" style="font-weight:600;letter-spacing:-.03em">Build products.</p><h3>Readex Pro</h3><p>Headlines at weight 600 with tight spacing, and all body text. Free on Google Fonts.</p></div>
+      <div><p class="sample hand" style="color:var(--casbah)">Makers Circle #7</p><h3>Caveat</h3><p>The handwritten voice: kickers, photo captions, sticky notes. A few words at a time, never a paragraph.</p></div>
+      <div><p class="sample ar" dir="rtl" style="font-size:2.8rem;text-align:left">نبنيو المنتوج</p><h3>IBM Plex Sans Arabic</h3><p>Everything in Arabic and Darja. Free on Google Fonts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="sand">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="note">Keep it recognisable</p><h2>A few rules</h2></div>
+      <p>The kit only works if everyone uses it the same way.</p>
+    </div>
+    <ul class="rules">
+      <li><div><b>Leave space around the logo</b><p>At least the width of the star's saffron centre on every side.</p></div></li>
+      <li class="no"><div><b>Don't recolour, stretch or rotate the star</b><p>Only use the colour, white and black versions in the pack.</p></div></li>
+      <li><div><b>Use real photos of our events</b><p>People in a circle, sticky notes, laptops. Swap the placeholder photos for real ones as soon as you have them.</p></div></li>
+      <li class="no"><div><b>No invented numbers</b><p>Say "58 wilayas" or "three languages", never "4,000+ members" unless it's true.</p></div></li>
+      <li><div><b>One saffron accent per image</b><p>The tape, an underline or a sticky note. Not all of them at once on a small image.</p></div></li>
+      <li class="no"><div><b>Don't put the logo under 24 px tall</b><p>Below that, use the star on its own.</p></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logos/svg/logo-horizontal-white.svg" alt="Product Makers Community">
+    <span>Social media kit · December 2026 · productmakersdz.com</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('blank').addEventListener('change', e => document.querySelectorAll('.tp img').forEach(i => { i.src = e.target.checked ? i.dataset.blank : i.dataset.full; }));
+document.getElementById('blankS').addEventListener('change', e => document.querySelectorAll('.st img').forEach(i => { i.src = e.target.checked ? i.dataset.blank : i.dataset.full; }));
+document.getElementById('zones').addEventListener('change', e => document.body.classList.toggle('show-zones', e.target.checked));
+document.getElementById('blankC').addEventListener('change', e => document.querySelectorAll('.strip img').forEach(i => { i.src = e.target.checked ? i.dataset.blank : i.dataset.full; }));
+document.querySelectorAll('.car').forEach(c => { const st = c.querySelector('.strip');
+  c.querySelectorAll('.car-nav button').forEach(b => b.addEventListener('click', () => st.scrollBy({ left: +b.dataset.dir * st.clientWidth * .75, behavior: 'smooth' })));
+  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); st.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * st.clientWidth * .75, behavior: 'smooth' }); } }); });
+document.querySelectorAll('input[name=hlg]').forEach(r => r.addEventListener('change', () => { const g = r.value;
+  document.querySelectorAll('.hlt').forEach(a => { const k = a.dataset.key; const f = k === 'blank' ? `highlight-templates/blank/highlight-${g}-blank.png` : `highlight-templates/${g}/highlight-${k}.png`;
+    a.href = f; a.querySelector('img').src = f; }); }));
+const moVids = document.querySelectorAll('.mo video');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.getElementById('moplay').checked = false; moVids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); }
+document.getElementById('moplay').addEventListener('change', e => moVids.forEach(v => e.target.checked ? v.play() : v.pause()));
+document.getElementById('safe').addEventListener('change', e => document.body.classList.toggle('show-safe', e.target.checked));
+document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.hex); } catch (_) {}
+  const em = b.querySelector('em'); em.textContent = 'Copied'; b.classList.add('copied');
+  setTimeout(() => { em.textContent = 'Copy'; b.classList.remove('copied'); }, 1400);
+}));
+</script>
+<script src="editor/editor.js"></script>
+</body>
+</html>

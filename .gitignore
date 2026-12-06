@@ -1,0 +1,4 @@
+# The "Download everything" zip is too big for GitHub (over 100 MB): it lives on the GitHub release instead.
+*.zip
+_*
+.vercel
