@@ -2,3 +2,6 @@
 *.zip
 _*
 .vercel
+
+.vercel
+.env*
