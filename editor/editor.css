@@ -94,8 +94,8 @@ html.pme-lock { overflow: hidden; }
 .pml-view { min-height: 0; border-radius: 8px; display: grid; place-items: center; padding: 8%; box-shadow: 0 0 0 1px rgba(12,26,46,.08); }
 .pml-img { display: block; max-width: 100%; max-height: 30%; min-height: 0; width: auto; height: auto; }
 .pml-view.stk .pml-img { max-height: 55%; }
-.pml-dls { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-.pml-dls .pme-dl { padding-inline: .8rem; }
+.pml-dls { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; }
+.pml-dls .pme-dl { padding-inline: .8rem; white-space: nowrap; }
 .pml-dls .pml-png { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pml-dls .pml-png:hover { background: var(--sand); }
 .pml-what { margin: 0; }
