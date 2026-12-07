@@ -1,4 +1,4 @@
-/* Product Makers social kit: change the words and photos of an animation, post, story or banner right on this page,
+/* Algerian Product Makers social kit: change the words and photos of an animation, post, story or banner right on this page,
    and download it (animations as MP4, the rest as PNG). Works when index.html is opened straight from the folder (file://),
    offline, with no HyperFrames and no server. Animation data: editor/data.js (made by social-source/kit_editor.py). */
 (() => {
@@ -21,14 +21,14 @@
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
   };
 
-  // The words next to the logo mark. One setting for the whole kit: changing it changes the logo everywhere.
-  // Until it is changed, every design keeps the original drawn logo. After, the words are drawn the same way as the
-  // logo files: letter shapes from the logo's own fonts (Readex Pro Bold for the name, IBM Plex Mono Medium for the
-  // small line, in DATA.glyphs), at the same size, spacing and kerning. Letters the table doesn't have (Arabic, for
+  // The words next to the logo mark: the small line ("ALGERIAN", above) and the name ("Product Makers"). One setting for
+  // the whole kit: changing it changes the logo everywhere. Until it is changed, every design keeps the original drawn
+  // logo. After, the words are drawn the same way as the logo files: letter shapes from the logo's own fonts (Readex Pro
+  // Bold for the name, IBM Plex Mono Medium for the small line, in DATA.glyphs), at the same size, spacing and kerning. Letters the table doesn't have (Arabic, for
   // example) fall back to live text in the same fonts.
   const BRAND_KEY = 'pm-kit-brand';
-  const BRAND_DEF = { name: 'Product Makers', sub: 'COMMUNITY' };
-  const LOGO_FILL = { white: ['#FFFFFF', '#F4A51C', '#FFFFFF'], color: ['#1648C9', '#F4A51C', '#0C1A2E'] };
+  const BRAND_DEF = { name: 'Product Makers', sub: 'ALGERIAN' };
+  const LOGO_FILL = { white: ['#FFFFFF', '#F4A51C', '#FFFFFF', '#FFFFFF'], color: ['#1648C9', '#F4A51C', '#0C1A2E', '#1648C9'], saffron: ['#0C1A2E', '#0C1A2E', '#0C1A2E', '#0C1A2E'] };   // mark, centre, name, small line (saffron grounds use the black logo)
   const SVGNS = 'http://www.w3.org/2000/svg';
   const LOGO_LS = { name: -0.02, sub: 0.32 };             // letter-spacing, in em
   const LOGO_FONT = { name: ["'Readex Pro', 'Plex Arabic', sans-serif", 700], sub: ["'Plex Mono', 'Plex Arabic', monospace", 500] };
@@ -63,10 +63,11 @@
     return { html: `<text class="pm-${kind === 'name' ? 'ln' : 'ls'}" x="0" y="0" font-family="${escXml(fam)}" font-weight="${wt}" font-size="${size}" letter-spacing="${ls.toFixed(2)}" style="font-synthesis:none">${escXml(text)}</text>`,
       font: `${wt} ${size}px ${fam}`, ls };
   }
-  // the name and small line of the horizontal lockup (logo box 525.2 × 100), each in a <g>; long lines shrink to maxW
-  function lockupWords(d, b, fill, maxW) {
+  // the small line and the name of the horizontal lockup (logo box 525.2 × 100), each in a <g>; long lines shrink to maxW.
+  // c = { name: fill, sub: fill, subOp: opacity or null }
+  function lockupWords(d, b, c, maxW) {
     let live = false;
-    const out = [['name', b.name, 124, 58, 52, null], ['sub', b.sub, 126, 86, 17, '.72']].map(([kind, text, x, y, size, op]) => {
+    const out = [['sub', b.sub, 126, 32, 17, c.subOp, c.sub], ['name', b.name, 124, 80, 52, null, c.name]].map(([kind, text, x, y, size, op, fill]) => {
       const g = d.createElementNS(SVGNS, 'g');
       g.setAttribute('fill', fill);
       if (op) g.setAttribute('opacity', op);
@@ -93,23 +94,24 @@
     let live = false;
     // animations: the logo is an inline SVG with the words in <g id="…-word">
     d.querySelectorAll('svg.logo g[id$="-word"]').forEach(g => {
-      const fills = [...g.querySelectorAll('g[fill]')].map(x => x.getAttribute('fill'));
-      const w = lockupWords(d, b, fills[0] || '#FFFFFF', 401);
+      const gs = [...g.querySelectorAll('g[fill]')];       // the small line first, then the name
+      const fill = i => (gs[i] && gs[i].getAttribute('fill')) || '#FFFFFF';
+      const w = lockupWords(d, b, { sub: fill(0), name: fill(gs.length - 1), subOp: gs[0] && gs[0].getAttribute('opacity') }, 401);
       live = live || w.live;
       g.textContent = '';
       w.groups.forEach(x => g.appendChild(x));
     });
     // posts, stories and banners: the logo is an <img>; draw it inline instead, at the same size
     d.querySelectorAll('img[src*="assets/brand/logo-horizontal-"]').forEach(img => {
-      const variant = /-color\.svg/.test(img.getAttribute('src')) ? 'color' : 'white';
-      const [mark, dot, word] = LOGO_FILL[variant];
+      const src = img.getAttribute('src'), variant = /-color\.svg/.test(src) ? 'color' : /-saffron\.svg/.test(src) ? 'saffron' : 'white';
+      const [mark, dot, word, sub] = LOGO_FILL[variant];
       const svg = d.createElementNS(SVGNS, 'svg');
       svg.setAttribute('viewBox', '0 0 525.2 100');
       if (img.getAttribute('class')) svg.setAttribute('class', img.getAttribute('class'));
       svg.setAttribute('style', (img.getAttribute('style') || '') + ';overflow:visible;aspect-ratio:525.2/100');
       svg.innerHTML = `<rect x="21" y="21" width="58" height="58" rx="6" fill="${mark}"/><rect x="21" y="21" width="58" height="58" rx="6" fill="${mark}" transform="rotate(45 50 50)"/>` +
         `<rect x="39" y="39" width="22" height="22" rx="3" fill="${dot}" transform="rotate(45 50 50)"/>`;
-      const w = lockupWords(d, b, word, 401);
+      const w = lockupWords(d, b, { name: word, sub, subOp: variant === 'saffron' ? '.72' : null }, 401);
       live = live || w.live;
       w.groups.forEach(x => svg.appendChild(x));
       img.replaceWith(svg);
@@ -148,12 +150,13 @@
   function logoFile(v, b, px = 1) {
     const tpl = DATA.logos[v];
     const stacked = v.startsWith('stacked');
-    const H = stacked ? 192 : 100;
+    const H = stacked ? 184 : 100;
     if (!brandChanged(b)) {
       const W = +tpl.match(/viewBox="0 0 ([\d.]+)/)[1];
       return { svg: px === 1 ? tpl : tpl.replace(/ width="\d+" height="\d+"/, ` width="${Math.round(W * px)}" height="${Math.round(H * px)}"`), W, H };
     }
-    const [mark, , dot, word] = [...tpl.matchAll(/fill="([^"]+)"/g)].map(m => m[1]);
+    const [mark, , dot, subFill, word] = [...tpl.matchAll(/fill="([^"]+)"/g)].map(m => m[1]);
+    const subOp = /opacity="\.72"/.test(tpl) ? ' opacity=".72"' : '';
     const sizes = stacked ? [44, 15] : [52, 17];
     const fonts = new Set();
     const [n, s] = [['name', b.name, sizes[0]], ['sub', b.sub, sizes[1]]].map(([kind, text, size]) => {
@@ -166,19 +169,19 @@
     let W, pos;
     if (stacked) {
       W = Math.max(n.w, s.w) + 20;
-      pos = { mark: ` transform="translate(${((W - 100) / 2).toFixed(3)} 0)"`, n: [(W - n.w) / 2, 150], s: [(W - s.w) / 2, 180] };
+      pos = { mark: ` transform="translate(${((W - 100) / 2).toFixed(3)} 0)"`, s: [(W - s.w) / 2, 128], n: [(W - n.w) / 2, 172] };
     } else {
       W = Math.max(124 + n.w, 126 + s.w) + 4;
-      pos = { mark: '', n: [124, 58], s: [126, 86] };
+      pos = { mark: '', s: [126, 32], n: [124, 80] };
     }
     const FACE = { readex: ['Readex Pro', '160 700', 'readex-pro'], mono: ['Plex Mono', '500', 'plex-mono-500'], arabic: ['Plex Arabic', '500', 'plex-arabic-500'] };
     const css = [...fonts].map(f => `@font-face { font-family: '${FACE[f][0]}'; font-weight: ${FACE[f][1]}; src: url(${DATA.assets[`assets/fonts/${FACE[f][2]}.woff2`]}) format('woff2'); }`).join(' ');
     const t = (p, html) => `transform="translate(${+p[0].toFixed(3)} ${p[1]})">${html}</g>`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.toFixed(1)} ${H}.0" width="${Math.round(W * px)}" height="${Math.round(H * px)}">` +
-      `<title>${escXml((b.name + ' ' + b.sub).trim())}</title>${css ? `<defs><style>${css}</style></defs>` : ''}<g${pos.mark}>\n` +
+      `<title>${escXml((b.sub + ' ' + b.name).trim())}</title>${css ? `<defs><style>${css}</style></defs>` : ''}<g${pos.mark}>\n` +
       `    <rect x="21" y="21" width="58" height="58" rx="6" fill="${mark}"/>\n    <rect x="21" y="21" width="58" height="58" rx="6" fill="${mark}" transform="rotate(45 50 50)"/>\n` +
       `    <rect x="39" y="39" width="22" height="22" rx="3" fill="${dot}" transform="rotate(45 50 50)"/></g>\n` +
-      `      <g fill="${word}" ${t(pos.n, n.html)}\n      <g fill="${word}" opacity=".72" ${t(pos.s, s.html)}</svg>\n`;
+      `      <g fill="${subFill}"${subOp} ${t(pos.s, s.html)}\n      <g fill="${word}" ${t(pos.n, n.html)}</svg>\n`;
     return { svg, W, H, live: fonts.size > 0 };
   }
   const logoScale = v => v.startsWith('stacked') ? 1600 / 356.1 : 1600 / 525.2;   // the same pixel size as the PNGs in logos/png
@@ -212,8 +215,8 @@
           <div class="pme-scroll">
             <h3>Words</h3>
             <p class="pme-note">The words next to the star. A change here also goes on <b>every</b> design and animation you download from this page.</p>
+            <label class="pme-f"><span>Small line, above</span><input type="text" class="pme-ls" dir="auto" spellcheck="false"></label>
             <label class="pme-f"><span>Name</span><input type="text" class="pme-ln" dir="auto" spellcheck="false"></label>
-            <label class="pme-f"><span>Small line</span><input type="text" class="pme-ls" dir="auto" spellcheck="false"></label>
             <h3>Version</h3>
             <p class="pme-note">Colour logo on light grounds, white on blue or ink, black on saffron.</p>
             <div class="pme-chips pml-vars" role="radiogroup" aria-label="Logo version"></div>
@@ -225,7 +228,7 @@
             </div>
             <p class="pme-note pml-what">SVG for print and design. PNG for everything else: see-through background.</p>
             <p class="pme-msg" role="status"></p>
-            <button type="button" class="pme-reset pml-reset">Put back “Product Makers · Community”</button>
+            <button type="button" class="pme-reset pml-reset">Put back “Algerian Product Makers”</button>
           </div>
         </aside>
       </div>`;
@@ -489,9 +492,9 @@
             <p class="pme-note">Put <b>*stars*</b> around a word to give it the hand-drawn underline. Long text shrinks to fit.</p>
             <div class="pme-fields"></div>
             ${hasLogo(comp) ? `<h3>Logo</h3><p class="pme-note">The words next to the logo mark. A change here goes on <b>every</b> design and animation you download from this page.</p>
-              <div class="pme-logo"><label class="pme-f"><span>Name</span><input type="text" class="pme-ln" dir="auto" spellcheck="false"></label>
-              <label class="pme-f"><span>Small line</span><input type="text" class="pme-ls" dir="auto" spellcheck="false"></label>
-              <button type="button" class="pme-reset pme-logo-reset">Put back “Product Makers · Community”</button></div>` : ''}
+              <div class="pme-logo"><label class="pme-f"><span>Small line, above</span><input type="text" class="pme-ls" dir="auto" spellcheck="false"></label>
+              <label class="pme-f"><span>Name</span><input type="text" class="pme-ln" dir="auto" spellcheck="false"></label>
+              <button type="button" class="pme-reset pme-logo-reset">Put back “Algerian Product Makers”</button></div>` : ''}
             ${comp.photos.length ? '<h3>Photos</h3><p class="pme-note">Any photo works: it is cropped to fit the frame.</p><div class="pme-photos"></div>' : ''}
             ${comp.sizes ? '<h3>Size</h3><p class="pme-note">The layout stretches to fit. Ask the print shop for the exact size of their stand, in centimetres.</p><div class="pme-chips pme-sizes" role="radiogroup" aria-label="Banner size"></div><div class="pme-custom"><label><span>Width (cm)</span><input type="number" class="pme-cw" min="40" max="200" step="1" inputmode="numeric"></label><span class="pme-times" aria-hidden="true">×</span><label><span>Height (cm)</span><input type="number" class="pme-ch" min="60" max="300" step="1" inputmode="numeric"></label></div>' : ''}
             ${comp.clear ? '<h3>Background</h3><p class="pme-note">An MP4 can’t be see-through, so the name tag sits on a solid colour. Choose green and remove it with the green-screen (chroma key) tool in CapCut, Premiere or Final Cut.</p><div class="pme-chips" role="radiogroup" aria-label="Background colour"></div>' : ''}

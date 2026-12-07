@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product Makers · Social media kit</title>
+<title>Algerian Product Makers · Social media kit</title>
 <link rel="icon" href="logos/svg/favicon.svg">
 <style>
 @font-face { font-family: 'Readex Pro'; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
@@ -192,6 +192,42 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background:
 .tile.t-blue a, .tile.t-ink a { color: #fff; }
 .tile.t-saff a { color: var(--ink); }
 
+/* Logo guide */
+.lg-guide { margin-top: 4.5rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+.lg-guide > h3 { font-size: 1.9rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.lg-guide > .lead { color: var(--slate); max-width: 44rem; margin-top: .6rem; }
+.gd-step { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem 3rem; margin-top: 3rem; }
+.gd-step > header .n { font-family: 'Caveat', cursive; font-weight: 700; color: var(--casbah); font-size: 1.6rem; line-height: 1; }
+.gd-step > header h4 { font-size: 1.3rem; font-weight: 600; margin-top: .3rem; }
+.gd-step > header p { color: var(--slate); font-size: .92rem; margin-top: .4rem; }
+.gd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.gd-card figure { margin: 0; }
+.gd-st { position: relative; border-radius: 8px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 1.5rem; }
+.gd-st.line { outline: 1px solid var(--line); outline-offset: -1px; }
+.gd-st > img.lg { width: 74%; max-width: 17rem; height: auto; position: relative; flex: none; }
+.gd-st.photo { background: center / cover no-repeat url(logos/guide/photo-meetup.webp); align-items: flex-start; justify-content: flex-start; }
+.gd-st.photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,26,46,.6), rgba(12,26,46,.1) 75%); }
+.gd-st.photo > img.lg { width: 55%; }
+.gd-card figcaption { display: flex; flex-wrap: wrap; gap: .1rem .55rem; align-items: baseline; margin-top: .65rem; font-size: .9rem; }
+.gd-card figcaption b { font-weight: 600; }
+.gd-card figcaption span { color: var(--slate); }
+.gd-card figcaption::before { content: '✓'; color: var(--cedar); font-weight: 700; }
+.gd-card.no figcaption::before { content: '✗'; color: var(--clay); }
+.gd-pat { background-size: 80px 80px; }
+.gd-pat img.halo { background: var(--casbah); box-shadow: 0 0 0 10px var(--casbah), 0 0 18px 16px var(--casbah); border-radius: 8px; }
+.gd-space { position: relative; padding: 1.4rem; outline: 1.5px dashed var(--casbah); width: 80%; max-width: 18rem; isolation: isolate; flex: none; }
+.gd-space img { display: block; width: 100%; height: auto; }
+.gd-space i { position: absolute; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font: 600 .68rem/1 'Readex Pro', sans-serif; color: var(--ink); }
+.gd-space i::before { content: ''; position: absolute; inset: .17rem; background: var(--saffron); transform: rotate(45deg); border-radius: 2px; z-index: -1; }
+.gd-space i.t { top: 0; left: 50%; translate: -50% 0; }
+.gd-space i.l { left: 0; top: 50%; translate: 0 -50%; }
+.gd-min { display: flex; align-items: flex-end; gap: 2.2rem; }
+.gd-min div { display: grid; justify-items: center; gap: .5rem; font-size: .75rem; color: var(--slate); }
+.gd-min img { height: 24px; width: auto; display: block; }
+.gd-st img.stretch { transform: scaleX(1.45) scaleY(.8); }
+.gd-st img.recolor { filter: hue-rotate(155deg) saturate(1.4); }
+.gd-st img.fx { filter: drop-shadow(5px 6px 0 rgba(12,26,46,.45)) drop-shadow(0 0 10px #F4A51C); transform: rotate(-12deg); }
+
 /* Colour & type */
 .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-radius: 8px; overflow: hidden; }
 .sw { border: 0; font: inherit; text-align: left; cursor: pointer; padding: 6.5rem 1.2rem 1.1rem; color: #fff; position: relative; }
@@ -249,6 +285,9 @@ footer img { height: 2rem; width: auto; }
   .tile, .tile.sm { grid-column: span 12; }
   .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rules { grid-template-columns: 1fr; }
+  .gd-step { grid-template-columns: 1fr; }
+  .gd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+  .gd-st { padding: .6rem; } .gd-st > img.lg { width: 86%; } .gd-st.photo > img.lg { width: 62%; }
   .hero-stack { height: 17rem; }
 }
 </style>
@@ -259,13 +298,13 @@ footer img { height: 2rem; width: auto; }
 <header class="hero">
   <div class="wrap">
     <div class="top">
-      <img src="logos/svg/logo-horizontal-white.svg" alt="Product Makers Community">
+      <img src="logos/svg/logo-horizontal-white.svg" alt="Algerian Product Makers">
       <a class="btn ghost" href="#logos">Logo files</a>
     </div>
     <div class="grid">
       <div>
         <p class="hand kick">Social media kit</p>
-        <h1>Everything you need to post as <span class="u">Product Makers.</span></h1>
+        <h1>Everything you need to post as Algerian <span class="u">Product Makers.</span></h1>
         <p class="lead">Profile pictures, covers for every platform, Instagram highlights, story, post and carousel templates, animations, post backgrounds, zellige patterns, scrapbook components and the full logo pack. Every file is ready to upload at the right size.</p>
         <div class="actions">
           <a class="btn saff" href="https://github.com/Fares00T/product-makers-social-kit/releases/latest/download/Product-Makers-social-kit.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download the whole kit</a>
@@ -515,7 +554,7 @@ footer img { height: 2rem; width: auto; }
   <div class="wrap">
     <div class="head">
       <div><p class="note">SVG for print and design, PNG for everything else</p><h2>Logo pack</h2></div>
-      <p>The Makers Star comes from zellige tilework: two overlapping squares with a saffron centre. Use the colour logo on light grounds and the white one on blue or ink. To change the name or the small line, click <strong>Edit words</strong> on a logo and download it on its own.</p>
+      <p>The Makers Star comes from zellige tilework: two overlapping squares with a saffron centre. Use the colour logo on white or sand, the white one on blue or ink, and the black one on saffron. To change the name or the small line, click <strong>Edit words</strong> on a logo and download it on its own.</p>
     </div>
     <div class="logos">
       <div class="tile t-white" data-logo="horizontal-color"><div class="art"><img src="logos/svg/logo-horizontal-color.svg" alt=""></div><div class="row"><b>Horizontal · colour</b><span><a href="logos/svg/logo-horizontal-color.svg" download>SVG</a><a href="logos/png/logo-horizontal-color.png" download>PNG</a></span></div></div>
@@ -523,13 +562,23 @@ footer img { height: 2rem; width: auto; }
       <div class="tile t-saff" data-logo="horizontal-black"><div class="art"><img src="logos/svg/logo-horizontal-black.svg" alt=""></div><div class="row"><b>Horizontal · black</b><span><a href="logos/svg/logo-horizontal-black.svg" download>SVG</a><a href="logos/png/logo-horizontal-black.png" download>PNG</a></span></div></div>
       <div class="tile t-white" data-logo="stacked-color"><div class="art"><img class="stk" src="logos/svg/logo-stacked-color.svg" alt=""></div><div class="row"><b>Stacked · colour</b><span><a href="logos/svg/logo-stacked-color.svg" download>SVG</a><a href="logos/png/logo-stacked-color.png" download>PNG</a></span></div></div>
       <div class="tile t-ink" data-logo="stacked-white"><div class="art"><img class="stk" src="logos/svg/logo-stacked-white.svg" alt=""></div><div class="row"><b>Stacked · white</b><span><a href="logos/svg/logo-stacked-white.svg" download>SVG</a><a href="logos/png/logo-stacked-white.png" download>PNG</a></span></div></div>
-      <div class="tile t-white"><div class="art"><img src="logos/svg/logo-arabic-color.svg" alt=""></div><div class="row"><b class="ar">مجتمع صنّاع المنتجات</b><span><a href="logos/svg/logo-arabic-color.svg" download>SVG</a><a href="logos/png/logo-arabic-color.png" download>PNG</a></span></div></div>
+      <div class="tile t-white"><div class="art"><img src="logos/svg/logo-arabic-color.svg" alt=""></div><div class="row"><b class="ar">صنّاع المنتجات الجزائريون</b><span><a href="logos/svg/logo-arabic-color.svg" download>SVG</a><a href="logos/png/logo-arabic-color.png" download>PNG</a></span></div></div>
       <div class="tile sm t-white"><div class="art"><img src="logos/svg/mark-color.svg" alt=""></div><div class="row"><b>Star · colour</b><span><a href="logos/svg/mark-color.svg" download>SVG</a><a href="logos/png/mark-color-1024.png" download>PNG</a></span></div></div>
       <div class="tile sm t-blue"><div class="art"><img src="logos/svg/mark-white.svg" alt=""></div><div class="row"><b>Star · white</b><span><a href="logos/svg/mark-white.svg" download>SVG</a><a href="logos/png/mark-white-1024.png" download>PNG</a></span></div></div>
       <div class="tile sm t-ink"><div class="art"><img src="logos/svg/mark-on-dark.svg" alt=""></div><div class="row"><b>Star · on dark</b><span><a href="logos/svg/mark-on-dark.svg" download>SVG</a><a href="logos/png/mark-on-dark-1024.png" download>PNG</a></span></div></div>
       <div class="tile sm t-sand" style="outline:1px solid var(--line);outline-offset:-1px"><div class="art"><img src="logos/svg/app-icon.svg" alt=""></div><div class="row"><b>App icon</b><span><a href="logos/svg/app-icon.svg" download>SVG</a><a href="logos/png/app-icon-1024.png" download>PNG</a></span></div></div>
     </div>
-    <p class="dl" style="margin-top:1.5rem">More in the pack: black and one-colour white stars, the PMC monogram and favicons. <a href="https://github.com/Fares00T/product-makers-social-kit/releases/latest/download/Product-Makers-social-kit.zip">Download everything</a></p>
+    <p class="dl" style="margin-top:1.5rem">More in the pack: black and one-colour white stars, the APM monogram and favicons. <a href="https://github.com/Fares00T/product-makers-social-kit/releases/latest/download/Product-Makers-social-kit.zip">Download everything</a></p>
+    <div class="lg-guide" id="logo-guide">
+      <h3>How to use the logo</h3>
+      <p class="lead">Pick the logo by the ground it sits on, give it room, and keep it as it is. When in doubt, use the colour logo on white.</p>
+      <div class="gd-step"><header><p class="n">1</p><h4>Match the logo to the ground</h4><p>Colour on white or sand, black on saffron, white on blue, ink and photos.</p></header>
+        <div class="gd-grid"><div class="gd-card"><figure><div class="gd-st line" style="background:#fff"><img class="lg" src="logos/svg/logo-horizontal-color.svg" alt=""></div><figcaption><b>White</b><span>Horizontal · colour</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st line" style="background:var(--sand)"><img class="lg" src="logos/svg/logo-horizontal-color.svg" alt=""></div><figcaption><b>Sand</b><span>Horizontal · colour</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st " style="background:var(--saffron)"><img class="lg" src="logos/svg/logo-horizontal-black.svg" alt=""></div><figcaption><b>Saffron</b><span>Horizontal · black</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st " style="background:var(--casbah)"><img class="lg" src="logos/svg/logo-horizontal-white.svg" alt=""></div><figcaption><b>Casbah blue</b><span>Horizontal · white</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st " style="background:var(--ink)"><img class="lg" src="logos/svg/logo-horizontal-white.svg" alt=""></div><figcaption><b>Night ink</b><span>Horizontal · white</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st photo"><img class="lg" src="logos/svg/logo-horizontal-white.svg" alt=""></div><figcaption><b>Photo</b><span>Horizontal · white, on the darkest part</span></figcaption></figure></div></div></div>
+      <div class="gd-step"><header><p class="n">2</p><h4>Give it room</h4><p>A clear area around it, and a minimum size so “ALGERIAN” stays readable.</p></header>
+        <div class="gd-grid"><div class="gd-card"><figure><div class="gd-st line" style="background:#fff"><div class="gd-space"><i class="t">x</i><i class="l">x</i><img src="logos/svg/logo-horizontal-color.svg" alt=""></div></div><figcaption><b>Clear space</b><span>keep x free on every side: x is the width of the star’s saffron centre</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st line" style="background:var(--sand)"><div class="gd-min"><div><img src="logos/svg/logo-horizontal-color.svg" alt="">the logo, 24 px</div><div><img src="logos/svg/mark-color.svg" alt="">smaller: the star alone</div></div></div><figcaption><b>Minimum size</b><span>24 px tall on screen, 10 mm in print</span></figcaption></figure></div><div class="gd-card"><figure><div class="gd-st gd-pat" style="background-color:var(--casbah);background-image:url(patterns/tiles/zellige-lattice-blue-tile.svg)"><img class="lg halo" src="logos/svg/logo-horizontal-white.svg" alt=""></div><figcaption><b>On patterns</b><span>fade the pattern out behind the logo</span></figcaption></figure></div></div></div>
+      <div class="gd-step"><header><p class="n">3</p><h4>Don’t</h4><p>These make the logo harder to read, or make it look like someone else’s.</p></header>
+        <div class="gd-grid"><div class="gd-card no"><figure><div class="gd-st " style="background:var(--saffron)"><img class="lg" src="logos/svg/logo-horizontal-color.svg" alt=""></div><figcaption><b>Colour logo on saffron</b><span>use the black one</span></figcaption></figure></div><div class="gd-card no"><figure><div class="gd-st line" style="background:var(--sand)"><img class="lg" src="logos/svg/logo-horizontal-white.svg" alt=""></div><figcaption><b>White logo on light grounds</b><span>it disappears</span></figcaption></figure></div><div class="gd-card no"><figure><div class="gd-st gd-pat" style="background-color:var(--casbah);background-image:url(patterns/tiles/zellige-lattice-blue-tile.svg)"><img class="lg" src="logos/svg/logo-horizontal-white.svg" alt=""></div><figcaption><b>Straight on a busy pattern</b><span>give it clear space</span></figcaption></figure></div><div class="gd-card no"><figure><div class="gd-st line" style="background:#fff"><img class="lg stretch" src="logos/svg/logo-horizontal-color.svg" alt=""></div><figcaption><b>Stretch or squash</b><span>resize it evenly</span></figcaption></figure></div><div class="gd-card no"><figure><div class="gd-st line" style="background:#fff"><img class="lg recolor" src="logos/svg/logo-horizontal-color.svg" alt=""></div><figcaption><b>Recolour</b><span>only the versions in the pack</span></figcaption></figure></div><div class="gd-card no"><figure><div class="gd-st line" style="background:var(--sand)"><img class="lg fx" src="logos/svg/logo-horizontal-color.svg" alt=""></div><figcaption><b>Shadows, glows or tilting</b><span>keep it flat and level</span></figcaption></figure></div></div></div>
+    </div>
   </div>
 </section>
 
@@ -562,7 +611,7 @@ footer img { height: 2rem; width: auto; }
       <p>The kit only works if everyone uses it the same way.</p>
     </div>
     <ul class="rules">
-      <li><div><b>Leave space around the logo</b><p>At least the width of the star's saffron centre on every side.</p></div></li>
+      <li><div><b>Leave space around the logo</b><p>At least the width of the star's saffron centre on every side. See <a href="#logo-guide">How to use the logo</a>.</p></div></li>
       <li class="no"><div><b>Don't recolour, stretch or rotate the star</b><p>Only use the colour, white and black versions in the pack.</p></div></li>
       <li><div><b>Use real photos of our events</b><p>People in a circle, sticky notes, laptops. Swap the placeholder photos for real ones as soon as you have them.</p></div></li>
       <li class="no"><div><b>No invented numbers</b><p>Say "58 wilayas" or "three languages", never "4,000+ members" unless it's true.</p></div></li>
@@ -575,7 +624,7 @@ footer img { height: 2rem; width: auto; }
 
 <footer>
   <div class="wrap">
-    <img src="logos/svg/logo-horizontal-white.svg" alt="Product Makers Community">
+    <img src="logos/svg/logo-horizontal-white.svg" alt="Algerian Product Makers">
     <span>Social media kit · December 2026 · productmakersdz.com</span>
   </div>
 </footer>

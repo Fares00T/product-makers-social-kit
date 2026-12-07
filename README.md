@@ -1,4 +1,4 @@
-# Product Makers Community: social kit
+# Algerian Product Makers: social kit
 
 Everything for the community's social media accounts, on one page: profile pictures, covers, highlights, post and story templates, carousels, animations, banners, patterns, components and the logo pack. Open `index.html`.
 
